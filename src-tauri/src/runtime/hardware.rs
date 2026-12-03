@@ -41,12 +41,14 @@ impl Variant {
         }
     }
 
-    /// Pakete, die zusätzlich zur Engine in die Umgebung kommen
+    /// Pakete aus dem Index der Variante. torchvision muss mit, weil eine
+    /// Abhängigkeit von audio-separator es verlangt; käme es später von PyPI,
+    /// passte es nicht zur gewählten torch-Variante.
     pub fn torch_packages(self) -> Vec<&'static str> {
         match self {
-            // torch-directml bringt seine passende torch-Version selbst mit
+            // torch-directml bringt seine passenden Versionen selbst mit
             Variant::DirectMl => vec!["torch-directml"],
-            _ => vec!["torch"],
+            _ => vec!["torch", "torchvision"],
         }
     }
 

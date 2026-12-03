@@ -153,10 +153,11 @@ impl Installer {
 
     fn install_torch(&self) -> AppResult<()> {
         let python = path_arg(&self.paths.venv_python());
-        let mut args = vec!["pip", "install", "--python", python.as_str()];
-        if let Some(index) = self.variant.torch_index() {
-            args.extend(["--index-url", index, "--extra-index-url", PYPI]);
-        }
+        // Nur der Index der Variante, ohne PyPI als Zusatz: bei uv hätte ein
+        // --extra-index-url Vorrang und es käme das CUDA-torch von PyPI.
+        // Der PyTorch-Index spiegelt die Abhängigkeiten von torch selbst.
+        let index = self.variant.torch_index().unwrap_or(PYPI);
+        let mut args = vec!["pip", "install", "--python", python.as_str(), "--index-url", index];
         args.extend(self.variant.torch_packages());
         self.uv(&args)
     }
