@@ -1,0 +1,18 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "ui-browser",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "ui", "run", "dev:browser"],
+      "port": 5188
+    },
+    {
+      "name": "dev-bridge",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["tools/dev_bridge.py"],
+      "port": 5199,
+      "url": "http://127.0.0.1:5199"
+    }
+  ]
+}

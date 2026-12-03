@@ -43,5 +43,5 @@ def test_folders_are_expanded_to_audio_files(tmp_path):
 
     found = expand_inputs([str(album)])
 
-    assert [p.name for p in found] == ["b.mp3", "a.FLAC"] or [p.name for p in found] == ["a.FLAC", "b.mp3"]
+    assert [p.name for p in found] == ["b.mp3", "a.FLAC"]
     assert all(p.suffix.lower() in {".mp3", ".flac"} for p in found)
