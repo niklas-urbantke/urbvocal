@@ -20,7 +20,8 @@ use parking_lot::Mutex;
 use serde::Serialize;
 use tauri::{AppHandle, Emitter};
 
-use super::hardware::{hide_console, Variant};
+use super::hardware::Variant;
+use crate::child_process;
 use super::manifest::Manifest;
 use super::{current_state, RuntimeState};
 use crate::error::{AppError, AppResult};
@@ -181,7 +182,7 @@ impl Installer {
     }
 
     fn verify(&self) -> AppResult<()> {
-        let mut command = Command::new(self.paths.venv_python());
+        let mut command = child_process::command(self.paths.venv_python());
         command
             .args(["-c", "import torch, audio_separator.separator, soundfile; print(torch.__version__)"])
             .env("PYTHONPATH", self.paths.engine_pythonpath());
@@ -200,15 +201,14 @@ impl Installer {
     }
 
     fn torch_version(&self) -> Option<String> {
-        let mut command = Command::new(self.paths.venv_python());
+        let mut command = child_process::command(self.paths.venv_python());
         command.args(["-c", "import torch; print(torch.__version__)"]);
-        hide_console(&mut command);
         let output = command.output().ok()?;
         output.status.success().then(|| String::from_utf8_lossy(&output.stdout).trim().to_string())
     }
 
     fn uv(&self, args: &[&str]) -> AppResult<()> {
-        let mut command = Command::new(&self.paths.uv_binary);
+        let mut command = child_process::command(&self.paths.uv_binary);
         command
             .args(args)
             .env("UV_PYTHON_INSTALL_DIR", self.paths.python_install_dir())
@@ -227,7 +227,6 @@ impl Installer {
     /// merkt sich das Kind, damit ein Abbruch es beenden kann.
     fn run_logged(&self, mut command: Command) -> AppResult<()> {
         command.stdout(Stdio::piped()).stderr(Stdio::piped()).stdin(Stdio::null());
-        hide_console(&mut command);
         let mut child = command.spawn()?;
 
         let stdout = child.stdout.take();

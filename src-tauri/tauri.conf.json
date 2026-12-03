@@ -30,7 +30,7 @@
   "bundle": {
     "active": true,
     "targets": ["appimage", "deb", "nsis", "dmg"],
-    "category": "Audio",
+    "category": "Music",
     "shortDescription": "Gesang und Instrumente lokal per KI trennen",
     "longDescription": "Trennt Gesang, Schlagzeug, Bass und weitere Instrumente lokal mit RoFormer- und Demucs-Modellen. Keine Cloud, keine Kosten.",
     "copyright": "Niklas Urbantke",
@@ -44,7 +44,7 @@
     ],
     "externalBin": ["binaries/uv"],
     "resources": {
-      "../engine/urbvocal_engine/": "engine/urbvocal_engine/",
+      "../engine/urbvocal_engine/*.py": "engine/urbvocal_engine/",
       "../engine/pyproject.toml": "engine/pyproject.toml"
     },
     "windows": {

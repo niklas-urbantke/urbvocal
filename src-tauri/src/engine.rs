@@ -6,7 +6,7 @@
 //! von Antworten zu Anfragen erledigt die Oberfläche über die id.
 
 use std::io::{BufRead, BufReader, Write};
-use std::process::{Child, ChildStdin, Command, Stdio};
+use std::process::{Child, ChildStdin, Stdio};
 use std::sync::Arc;
 
 use parking_lot::Mutex;
@@ -15,7 +15,7 @@ use tauri::{AppHandle, Emitter};
 
 use crate::error::{AppError, AppResult};
 use crate::paths::AppPaths;
-use crate::runtime::hardware::hide_console;
+use crate::child_process;
 
 pub const EVENT_MESSAGE: &str = "engine://message";
 pub const EVENT_STATE: &str = "engine://state";
@@ -54,7 +54,7 @@ impl EngineState {
         }
 
         std::fs::create_dir_all(paths.logs_dir())?;
-        let mut command = Command::new(python);
+        let mut command = child_process::command(python);
         command
             .args(["-u", "-m", "urbvocal_engine"])
             .env("PYTHONPATH", paths.engine_pythonpath())
@@ -64,7 +64,6 @@ impl EngineState {
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
             .stderr(Stdio::piped());
-        hide_console(&mut command);
 
         let mut child = command.spawn()?;
         let stdin = child.stdin.take().ok_or(AppError::EngineNotRunning)?;

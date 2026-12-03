@@ -5,6 +5,7 @@
 //! - Engine-Prozess starten, Anfragen durchreichen, Ereignisse melden (engine)
 //! - getrennte Spuren für den Player bereitstellen (commands::files)
 
+mod child_process;
 mod commands;
 mod engine;
 mod error;

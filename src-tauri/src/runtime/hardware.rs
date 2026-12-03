@@ -4,9 +4,9 @@
 //! Bibliotheken aus: nvidia-smi für NVIDIA, PCI-Hersteller-IDs unter Linux für
 //! AMD, die Prozessorarchitektur für Apple Silicon.
 
-use std::process::Command;
-
 use serde::{Deserialize, Serialize};
+
+use crate::child_process;
 
 /// Variante der KI-Laufzeit. Bestimmt, aus welchem Paketindex PyTorch kommt.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -130,9 +130,8 @@ fn detect_gpu() -> (Option<String>, Variant) {
 
 /// Liefert Name und Compute Capability der ersten NVIDIA-Karte
 fn query_nvidia() -> Option<(String, f32)> {
-    let mut command = Command::new("nvidia-smi");
+    let mut command = child_process::command("nvidia-smi");
     command.args(["--query-gpu=name,compute_cap", "--format=csv,noheader"]);
-    hide_console(&mut command);
     let output = command.output().ok()?;
     if !output.status.success() {
         return None;
@@ -159,18 +158,6 @@ fn has_amd_gpu_linux() -> bool {
             .map(|v| v.trim().eq_ignore_ascii_case("0x1002"))
             .unwrap_or(false)
     })
-}
-
-/// Unter Windows öffnet jeder Kindprozess sonst kurz ein Konsolenfenster
-pub fn hide_console(command: &mut Command) {
-    #[cfg(windows)]
-    {
-        use std::os::windows::process::CommandExt;
-        const CREATE_NO_WINDOW: u32 = 0x0800_0000;
-        command.creation_flags(CREATE_NO_WINDOW);
-    }
-    #[cfg(not(windows))]
-    let _ = command;
 }
 
 #[cfg(test)]
