@@ -15,7 +15,9 @@ import threading
 from pathlib import Path
 
 from . import progress
+from .acceleration import use_autocast
 from .devices import wants_directml
+from .ffmpeg_tools import run_ffmpeg
 from .presets import Preset
 
 log = logging.getLogger(__name__)
@@ -39,6 +41,18 @@ _STEM_ALIASES = {
     "piano": "piano",
     "other": "other",
 }
+
+
+def prepare_input(source: Path, work_dir: Path) -> Path:
+    """Wandelt die Eingabe in ein 24-Bit-WAV mit 44,1 kHz in Stereo um.
+
+    Die Modelle sind auf 44,1 kHz trainiert. Außerdem übernimmt audio-separator
+    beim Schreiben den Subtyp der Eingabe, was bei MP3-Quellen ein ungültiges
+    WAV ergäbe. Mit einer sauberen WAV-Zwischendatei gibt es diese Fälle nicht.
+    """
+    target = work_dir / "input.wav"
+    run_ffmpeg(["-i", str(source), "-vn", "-ac", "2", "-ar", "44100", "-c:a", "pcm_s24le", str(target)])
+    return target
 
 
 def normalize_stem_name(raw: str) -> str:
@@ -97,6 +111,7 @@ class SeparationService:
                 normalization_threshold=1.0,
                 use_soundfile=True,
                 use_directml=wants_directml(),
+                use_autocast=use_autocast(),
                 ensemble_preset=preset.ensemble_preset,
             )
             if preset.ensemble_preset:
@@ -114,10 +129,14 @@ class SeparationService:
     def separate(self, input_path: Path, output_dir: Path, preset: Preset) -> dict[str, Path]:
         """Trennt eine Datei. Fortschritt und Abbruch laufen über progress.progress_scope."""
         output_dir.mkdir(parents=True, exist_ok=True)
-        with self._lock:
-            separator = self._get_separator(preset, output_dir)
-            progress.progress_scope.check_cancelled()
-            produced = separator.separate(str(input_path))
+        prepared = prepare_input(input_path, output_dir.parent)
+        try:
+            with self._lock:
+                separator = self._get_separator(preset, output_dir)
+                progress.progress_scope.check_cancelled()
+                produced = separator.separate(str(prepared))
+        finally:
+            prepared.unlink(missing_ok=True)
         stems = collect_stems(output_dir, list(produced or []))
         if not stems:
             raise RuntimeError("Die Trennung hat keine Spuren erzeugt")

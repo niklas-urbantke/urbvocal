@@ -12,7 +12,7 @@ import logging
 import logging.handlers
 import sys
 
-from . import progress
+from . import acceleration, progress
 from .ffmpeg_tools import provide_ffmpeg
 from .paths import EnginePaths
 from .protocol import Channel, claim_stdout
@@ -36,7 +36,8 @@ def main() -> int:
     paths.ensure()
     _configure_logging(paths)
 
-    # Vor jedem Import von audio_separator, sonst greift die Fortschrittsmeldung nicht
+    # Beides muss vor dem Import von torch und audio_separator passieren
+    acceleration.configure_before_torch()
     progress.install()
     provide_ffmpeg(paths.bin_dir)
 

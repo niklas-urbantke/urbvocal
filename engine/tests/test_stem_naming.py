@@ -30,3 +30,18 @@ def test_four_stems_keep_their_names(tmp_path):
     stems = collect_stems(tmp_path, produced)
 
     assert set(stems) == {"vocals", "drums", "bass", "other"}
+
+
+def test_folders_are_expanded_to_audio_files(tmp_path):
+    from urbvocal_engine.jobs import expand_inputs
+
+    album = tmp_path / "Album"
+    (album / "CD 2").mkdir(parents=True)
+    (album / "b.mp3").write_bytes(b"x")
+    (album / "CD 2" / "a.FLAC").write_bytes(b"x")
+    (album / "cover.jpg").write_bytes(b"x")
+
+    found = expand_inputs([str(album)])
+
+    assert [p.name for p in found] == ["b.mp3", "a.FLAC"] or [p.name for p in found] == ["a.FLAC", "b.mp3"]
+    assert all(p.suffix.lower() in {".mp3", ".flac"} for p in found)

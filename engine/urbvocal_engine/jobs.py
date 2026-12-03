@@ -35,6 +35,10 @@ STATE_DONE = "done"
 STATE_FAILED = "failed"
 STATE_CANCELLED = "cancelled"
 
+AUDIO_EXTENSIONS = {
+    ".mp3", ".wav", ".flac", ".m4a", ".aac", ".ogg", ".opus", ".wma", ".aiff", ".aif", ".webm", ".mp4",
+}
+
 # Mindestabstand zwischen zwei Fortschrittsmeldungen, damit die Oberfläche nicht überflutet wird
 PROGRESS_INTERVAL_S = 0.2
 
@@ -90,6 +94,21 @@ class Job:
         data = dict(raw)
         data["auto_export"] = AutoExport.from_dict(data.get("auto_export"))
         return Job(**data)
+
+
+def expand_inputs(paths: list[str]) -> list[Path]:
+    """Ordner werden durch die enthaltenen Audiodateien ersetzt (rekursiv, sortiert)."""
+    result: list[Path] = []
+    for raw in paths:
+        path = Path(raw)
+        if path.is_dir():
+            files = (p for p in path.rglob("*") if p.is_file() and p.suffix.lower() in AUDIO_EXTENSIONS)
+            result.extend(sorted(files, key=lambda p: str(p).lower()))
+        elif path.is_file():
+            result.append(path)
+        else:
+            raise FileNotFoundError(raw)
+    return result
 
 
 def export_stems(job: Job, stems: list[str], labels: dict[str, str], target_dir: Path, options: EncodeOptions) -> list[str]:
@@ -169,11 +188,11 @@ class JobManager:
     def add(self, files: list[str], preset_id: str, auto_export: AutoExport) -> list[dict]:
         if resolve_preset(preset_id) is None:
             raise ValueError(f"Unbekannte Voreinstellung: {preset_id}")
+        paths = expand_inputs(files)
+        if not paths:
+            raise ValueError("Keine Audiodateien gefunden")
         added: list[dict] = []
-        for file in files:
-            path = Path(file)
-            if not path.is_file():
-                raise FileNotFoundError(file)
+        for path in paths:
             job = Job(
                 id=uuid.uuid4().hex[:12],
                 input_path=str(path),
