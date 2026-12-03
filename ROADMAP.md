@@ -1,0 +1,48 @@
+# Roadmap urbvocal
+
+Sortiert vom einfachsten zum aufwendigsten Vorhaben. Was erledigt ist, wandert
+nach [`PROJECT_STATE.md`](PROJECT_STATE.md).
+
+Stand: 03.12.2026
+
+## Erledigt
+
+- **Version 0.1.0 lokal** (03.12.2026): Engine, Tauri-Hülle, Oberfläche,
+  Einrichtung der Laufzeit, Mixer, Export, Stapelverarbeitung,
+  Release-Workflow mit Aufräumen, README mit Bildschirmfotos.
+
+## 1. Erster Push und erstes Release
+
+- Privates Repo `urbvocal` auf GitHub anlegen, Forgejo-Repo unter
+  `http://localhost:3000/niklas.urbantke/urbvocal.git` anlegen.
+- Remotes `origin` und `localgit` eintragen, beide pushen.
+- Tag `v0.1.0` setzen und prüfen, ob Windows- und macOS-Build durchlaufen.
+
+## 2. Kleinere offene Punkte
+
+- Ohne GPU standardmäßig "Gesang entfernen, Standard" statt des Ensembles
+  vorschlagen, mit Hinweis auf die Rechenzeit.
+- Beim Ensemble die Gesamtzahl der Durchgänge anzeigen ("Durchgang 1 von 2").
+- Abbruch auch während des Modell-Downloads sofort wirksam machen.
+- Läuft der Grafikspeicher voll, automatisch mit kleineren Abschnitten oder auf
+  dem Prozessor wiederholen.
+- Alte Ergebnisse gesammelt löschen, Speicherbedarf der Ergebnisse anzeigen.
+
+## 3. DirectML unter Windows prüfen
+
+torch-directml auf einem Windows-Rechner mit AMD- oder Intel-Grafik testen.
+Falls es mit audio-separator nicht zuverlässig läuft, die Variante entfernen
+und unter Windows ohne NVIDIA auf den Prozessor zurückfallen.
+
+## 4. Weitere Trennarten
+
+- Hall entfernen (De-Reverb) und Rauschen entfernen als eigene
+  Voreinstellungen.
+- Leadstimme und Backgroundgesang getrennt als zwei Spuren.
+- Schlagzeug weiter zerlegen (DrumSep).
+
+## 5. Komfort
+
+- Tonhöhe und Tempo im Player ändern.
+- Automatische Updates über den Tauri-Updater.
+- Signierte und notarisierte macOS-Fassung.
