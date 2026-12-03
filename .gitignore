@@ -1,0 +1,22 @@
+# Abhängigkeiten und Build-Ausgaben
+node_modules/
+ui/dist/
+src-tauri/target/
+src-tauri/gen/
+target/
+
+# uv-Binary wird per tools/fetch-uv.sh geholt
+src-tauri/binaries/uv-*
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.egg-info/
+
+# Editor und System
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
