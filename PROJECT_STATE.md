@@ -124,6 +124,10 @@ Paketindizes: CUDA 13 (`cu130`, ab Compute Capability 7.5), CUDA 12.6
 - Die Bundle-Kategorie heißt `Music`, `Audio` ist ungültig.
 - Antworten auf `jobs.add` können älter sein als die Ereignisse der Engine;
   der Controller trägt daher nur unbekannte Aufträge aus der Antwort ein.
+- Der Startcode des AppImages setzt `PYTHONHOME`, `LD_LIBRARY_PATH`, GTK-Pfade
+  und `PATH` auf das eingehängte Dateisystem. Kindprozesse entstehen deshalb nur
+  über `child_process::command()`, das diese Werte entfernt; sonst startet die
+  Engine im AppImage nicht.
 - Bildschirmfotos nie vom ganzen Desktop aufnehmen. Dafür gibt es den
   Browsermodus mit `tools/screenshots.mjs`.
 
@@ -148,6 +152,8 @@ Siehe [`ROADMAP.md`](ROADMAP.md). Wichtigste Punkte:
 2. DirectML unter Windows ist ungetestet.
 3. Die Einrichtung über die App wurde unter Linux nur mit den gleichen
    uv-Befehlen von Hand nachgestellt, nicht per Klick auf einem leeren System.
+4. Das lokale AppImage ist gebaut und startet mit vorhandener Laufzeit
+   (Engine läuft, GPU erkannt).
 
 ## Verlauf
 
@@ -160,4 +166,7 @@ Siehe [`ROADMAP.md`](ROADMAP.md). Wichtigste Punkte:
 | Oberfläche | Einrichtung, Trennen, Liste, Player, Export, Einstellungen |
 | Entwicklungsbrücke | Oberfläche im Browser mit echter Engine |
 | Einrichtung: Indizes | torch und torchvision nur aus dem Index der Variante |
-| Release, Doku, Bildschirmfotos | Workflows, README, dieser Stand |
+| AppImage-Umgebung | Kindprozesse ohne AppImage-Variablen, Kategorie `Music` |
+| Oberfläche, Bildschirmfotos | Dezimalkomma, Szenarien, `tools/screenshots.mjs` |
+| Workflows | Release für drei Systeme, CI, Aufräumen der Actions |
+| Doku | README, dieser Stand, Roadmap, Lizenz |

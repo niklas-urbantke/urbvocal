@@ -31,6 +31,22 @@ nichts, insbesondere keinen alten Chatverlauf.
 - Nach jedem Release werden Artifacts und Caches der GitHub Actions geleert.
   Das erledigt der letzte Job im Release-Workflow.
 
+## Bauen, testen, ansehen
+
+```bash
+tools/fetch-uv.sh                                  # uv als Sidecar holen (einmalig)
+npm --prefix ui install                            # Abhängigkeiten der Oberfläche
+npm --prefix ui run app:dev                        # App im Entwicklungsmodus
+cd engine && python3 -m pytest -q                  # Engine-Tests (leichte Umgebung reicht)
+cd src-tauri && cargo test                         # Rust-Tests
+cd src-tauri && ../ui/node_modules/.bin/tauri build --bundles appimage
+```
+
+Oberfläche ohne Desktopfenster testen (setzt eingerichtete Laufzeit voraus):
+`python3 tools/dev_bridge.py` und `npm --prefix ui run dev:browser`, dann
+`http://localhost:5188` öffnen. Bildschirmfotos für die README entstehen mit
+`node tools/screenshots.mjs`. Nie den ganzen Desktop fotografieren.
+
 ## Abschlussfrage
 
 Nach jeder Anfrage, in der Änderungen umgesetzt wurden, abfragen:
