@@ -1,0 +1,41 @@
+# Schnelle Prüfung bei jedem Push: Engine-Tests, Rust-Tests und Build der Oberfläche.
+# Ohne Caches, damit sich kein Speicher in den Actions ansammelt.
+
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+    tags-ignore: ["v*"]
+  pull_request:
+
+jobs:
+  engine:
+    name: Engine-Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Nur die leichten Abhängigkeiten; die Tests brauchen weder torch noch Modelle
+      - run: pip install numpy soundfile tqdm imageio-ffmpeg==0.8.2 pytest
+      - run: python -m pytest -q
+        working-directory: engine
+
+  app:
+    name: Rust und Oberfläche
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf libgtk-3-dev
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: dtolnay/rust-toolchain@stable
+      - run: npm ci --prefix ui && npm --prefix ui run build
+      - run: tools/fetch-uv.sh
+      - run: cargo test
+        working-directory: src-tauri

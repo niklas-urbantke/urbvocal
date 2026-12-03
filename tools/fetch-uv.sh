@@ -43,7 +43,14 @@ fi
 
 mkdir -p "$WORK/x" "$BIN_DIR"
 case "$ARCHIVE" in
-  *.zip)    unzip -q "$WORK/$ARCHIVE" -d "$WORK/x" ;;
+  *.zip)
+    if command -v unzip >/dev/null; then
+      unzip -q "$WORK/$ARCHIVE" -d "$WORK/x"
+    else
+      # Git Bash unter Windows bringt nicht immer unzip mit
+      powershell -NoProfile -Command "Expand-Archive -Path '$(cygpath -w "$WORK/$ARCHIVE")' -DestinationPath '$(cygpath -w "$WORK/x")'"
+    fi
+    ;;
   *.tar.gz) tar -xzf "$WORK/$ARCHIVE" -C "$WORK/x" ;;
 esac
 

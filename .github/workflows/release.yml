@@ -1,0 +1,127 @@
+# Baut urbvocal für Linux (AppImage, deb), Windows (Installer) und macOS
+# (Apple Silicon, dmg) und veröffentlicht die Pakete als GitHub-Release.
+#
+# Auslöser: ein Tag v* (z. B. v0.1.0) oder ein manueller Start mit Tag-Angabe.
+# Projektregel: nach jedem Release werden Artifacts und Caches der Actions
+# geleert. Das erledigt der letzte Job "cleanup".
+
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag des Releases, z. B. v0.1.0"
+        required: true
+
+permissions:
+  contents: write
+  actions: write
+
+env:
+  RELEASE_TAG: ${{ github.event.inputs.tag || github.ref_name }}
+
+jobs:
+  build:
+    name: Bauen (${{ matrix.name }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Linux
+            os: ubuntu-22.04
+            bundles: appimage,deb
+          - name: Windows
+            os: windows-latest
+            bundles: nsis
+          - name: macOS
+            os: macos-14
+            bundles: dmg
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Systempakete (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf libgtk-3-dev build-essential file
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ui/package-lock.json
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: uv als Sidecar laden
+        shell: bash
+        run: tools/fetch-uv.sh
+
+      - name: Abhängigkeiten der Oberfläche
+        run: npm ci --prefix ui
+
+      - name: App bauen
+        shell: bash
+        working-directory: src-tauri
+        run: ../ui/node_modules/.bin/tauri build --bundles ${{ matrix.bundles }}
+
+      - name: Pakete einsammeln
+        shell: bash
+        run: |
+          mkdir -p dist
+          find src-tauri/target/release/bundle \( -name '*.AppImage' -o -name '*.deb' -o -name '*-setup.exe' -o -name '*.dmg' \) -exec cp {} dist/ \;
+          ls -la dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bundle-${{ matrix.name }}
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 1
+
+  release:
+    name: Release veröffentlichen
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.RELEASE_TAG }}
+          name: urbvocal ${{ env.RELEASE_TAG }}
+          prerelease: ${{ contains(env.RELEASE_TAG, '-') }}
+          generate_release_notes: true
+          files: dist/*
+
+  cleanup:
+    name: Artifacts und Caches leeren
+    needs: release
+    if: always()
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Artifacts löschen
+        run: |
+          gh api --paginate "repos/$REPO/actions/artifacts" -q '.artifacts[].id' \
+            | xargs -r -I{} gh api -X DELETE "repos/$REPO/actions/artifacts/{}"
+
+      - name: Caches löschen
+        run: |
+          gh api --paginate "repos/$REPO/actions/caches" -q '.actions_caches[].id' \
+            | xargs -r -I{} gh api -X DELETE "repos/$REPO/actions/caches/{}"
