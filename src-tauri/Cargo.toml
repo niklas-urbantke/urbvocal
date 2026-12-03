@@ -1,0 +1,40 @@
+[package]
+name = "urbvocal"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+license = "MIT"
+description = "Lokale Trennung von Gesang und Instrumenten mit KI"
+
+[lib]
+name = "urbvocal_lib"
+crate-type = ["lib", "cdylib", "staticlib"]
+
+[features]
+# Ohne dieses Merkmal sucht die App ihre Oberfläche beim Entwicklungsserver,
+# statt die gebaute Fassung einzubetten. Die Tauri-CLI setzt es beim Bauen
+# selbst, ein schlichtes cargo build braucht es als Standard.
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+# Ein zweiter Start holt nur das vorhandene Fenster nach vorn. Zwei Instanzen
+# würden sich um die Laufzeit-Einrichtung und die GPU streiten.
+tauri-plugin-single-instance = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+parking_lot = "0.12"
+thiserror = "2"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

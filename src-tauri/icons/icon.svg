@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- App-Symbol: Wellenform auf Verlauf in den Markenfarben Azure und Indigo,
+       die Mitte (der Gesang) ist als heller Punkt herausgelöst -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b8fe8" />
+      <stop offset="1" stop-color="#5b3fd1" />
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.35" />
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <rect x="64" y="64" width="896" height="896" rx="200" fill="url(#bg)" />
+  <rect x="64" y="64" width="896" height="896" rx="200" fill="url(#gloss)" />
+  <g stroke="#ffffff" stroke-width="64" stroke-linecap="round" fill="none">
+    <path d="M224 452v120" />
+    <path d="M352 360v304" />
+    <path d="M480 256v132" />
+    <path d="M480 636v132" />
+    <path d="M544 256v132" />
+    <path d="M544 636v132" />
+    <path d="M672 360v304" />
+    <path d="M800 452v120" />
+  </g>
+  <circle cx="512" cy="512" r="56" fill="#ffd166" />
+</svg>
