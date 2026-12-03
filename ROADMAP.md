@@ -10,12 +10,11 @@ Stand: 03.12.2026
 - **Version 0.1.0 lokal** (03.12.2026): Engine, Tauri-Hülle, Oberfläche,
   Einrichtung der Laufzeit, Mixer, Export, Stapelverarbeitung,
   Release-Workflow mit Aufräumen, README mit Bildschirmfotos.
+- **Erster Push** (03.12.2026): GitHub privat (`origin`) und Forgejo
+  (`localgit`).
 
-## 1. Erster Push und erstes Release
+## 1. Erstes Release
 
-- Privates Repo `urbvocal` auf GitHub anlegen, Forgejo-Repo unter
-  `http://localhost:3000/niklas.urbantke/urbvocal.git` anlegen.
-- Remotes `origin` und `localgit` eintragen, beide pushen.
 - Tag `v0.1.0` setzen und prüfen, ob Windows- und macOS-Build durchlaufen.
 
 ## 2. Kleinere offene Punkte
