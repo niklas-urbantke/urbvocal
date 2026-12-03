@@ -1,0 +1,106 @@
+/* Ergänzungen zu Bedienelementen des Designsystems, die die App braucht. */
+
+.segmented--small .segmented__item {
+  padding-block: var(--space-1);
+  font-size: var(--text-sm);
+}
+
+.spinner--inline {
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-right: var(--space-1);
+}
+
+/* Fortschrittsbalken als natives <progress>, damit die Breite ohne
+   style-Attribut über das value-Attribut gesteuert wird */
+.progress-native {
+  appearance: none;
+  width: 100%;
+  height: 0.5rem;
+  border: var(--border-thin) solid var(--color-border);
+  border-radius: var(--radius-full);
+  background-color: var(--glass-tint-sunken);
+  overflow: hidden;
+}
+
+.progress-native::-webkit-progress-bar {
+  background-color: var(--glass-tint-sunken);
+  border-radius: var(--radius-full);
+}
+
+.progress-native::-webkit-progress-value {
+  background-image: var(--gradient-accent);
+  border-radius: var(--radius-full);
+  transition: width var(--dur-med) var(--ease-out);
+}
+
+.progress-native::-moz-progress-bar {
+  background-image: var(--gradient-accent);
+  border-radius: var(--radius-full);
+}
+
+/* Ohne value-Attribut ist der Balken unbestimmt: ein wandernder Streifen */
+.progress-native:indeterminate {
+  background-image: linear-gradient(90deg, transparent 0%, var(--color-accent-soft) 40%, var(--color-accent) 50%, var(--color-accent-soft) 60%, transparent 100%);
+  background-size: 200% 100%;
+  animation: progress-wander 1.4s linear infinite;
+}
+
+.progress-native:indeterminate::-webkit-progress-bar {
+  background-color: transparent;
+}
+
+@keyframes progress-wander {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+.btn.is-active {
+  color: var(--color-on-accent);
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.chip__label {
+  max-width: 18rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.folder-picker {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.folder-picker__path {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+.folder-picker__path.is-empty {
+  color: var(--color-text-muted);
+  font-family: var(--font-sans);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-native:indeterminate {
+    animation: none;
+  }
+}
+
+/* Umschalter in Formularfeldern nur so breit wie ihr Inhalt */
+.field > .segmented {
+  align-self: flex-start;
+}

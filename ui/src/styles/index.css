@@ -1,0 +1,13 @@
+/* Einstieg aller Stylesheets. Die Layer-Zeile legt die Rangfolge fest:
+   spätere Layer gewinnen ohne !important. Sie muss vor den Importen stehen. */
+@layer tokens, base, components, app;
+
+@import "./urbdesign/tokens.css";
+@import "./urbdesign/components.css";
+@import "./app-shell.css" layer(app);
+@import "./controls.css" layer(app);
+@import "./setup.css" layer(app);
+@import "./separate.css" layer(app);
+@import "./jobs.css" layer(app);
+@import "./player.css" layer(app);
+@import "./settings.css" layer(app);
