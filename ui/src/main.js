@@ -10,10 +10,19 @@ import { detectLanguage, setLanguage, t } from "./i18n/index.js";
 import { getSettings } from "./state/settings.js";
 import { injectSprites } from "./util/icon.js";
 
-injectSprites([designSprite, appSprite]);
-setLanguage(getSettings().language || detectLanguage());
-createAppShell(document.getElementById("app"));
+async function start() {
+  // Nur im Browsermodus vorhanden; im App-Build entfernt Vite diesen Zweig
+  const scenario = import.meta.env.MODE === "browser" ? await import("./dev/scenario.js") : null;
 
-bootstrap().catch((error) => {
+  injectSprites([designSprite, appSprite]);
+  setLanguage(getSettings().language || detectLanguage());
+  scenario?.applyEarlyScenario();
+  createAppShell(document.getElementById("app"));
+
+  await bootstrap();
+  scenario?.applyScenario();
+}
+
+start().catch((error) => {
   showToast(t("errors.generic", { message: error?.message || String(error) }), "danger", 0);
 });

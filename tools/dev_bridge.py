@@ -127,7 +127,9 @@ def runtime_status() -> dict:
         "variant": manifest and manifest.get("variant"),
         "torch_version": manifest and manifest.get("torch_version"),
         "hardware": {
-            "gpu_name": None,
+            "gpu_name": {"rocm": "AMD Radeon", "cuda": "NVIDIA", "cuda_legacy": "NVIDIA", "mps": "Apple Silicon"}.get(
+                (manifest or {}).get("variant")
+            ),
             "recommended": (manifest or {}).get("variant", "cpu"),
             "available": ["cuda", "cuda_legacy", "rocm", "cpu"],
             "os": platform.system().lower(),

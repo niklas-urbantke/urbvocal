@@ -5,9 +5,10 @@
 
 import { runtimeApi } from "../api/runtime.js";
 import { refreshRuntime, startEngine } from "../app/controller.js";
-import { t } from "../i18n/index.js";
+import { getLanguage, t } from "../i18n/index.js";
 import { getState, setState } from "../state/store.js";
 import { h, mount } from "../util/dom.js";
+import { formatNumber } from "../util/format.js";
 import { icon } from "../util/icon.js";
 
 const STEP_KEYS_FULL = ["python", "venv", "torch", "engine", "verify"];
@@ -103,7 +104,7 @@ export function createSetupView() {
             "span",
             { class: "variant__text" },
             h("span", { class: "variant__name" }, t(`variants.${variant}`)),
-            local.sizes[variant] ? h("span", { class: "variant__size" }, t("setup.download", { size: local.sizes[variant] })) : null,
+            local.sizes[variant] ? h("span", { class: "variant__size" }, t("setup.download", { size: formatNumber(local.sizes[variant], getLanguage()) })) : null,
           ),
           variant === hardware.recommended ? h("span", { class: "badge badge--accent" }, t("setup.recommended")) : null,
         ),
@@ -147,7 +148,7 @@ export function createSetupView() {
     const canGoBack = getState().forceSetup && getState().runtime?.state === "ready";
     return [
       canGoBack
-        ? h("button", { class: "btn btn--ghost", type: "button", onClick: () => setState({ forceSetup: false }) }, icon("arrow-left", "icon--sm"), t("player.back"))
+        ? h("button", { class: "btn btn--ghost", type: "button", onClick: () => setState({ forceSetup: false }) }, icon("arrow-left", "icon--sm"), t("common.back"))
         : null,
       h("button", { class: "btn btn--primary btn--lg", type: "button", onClick: install }, icon("download", "icon--sm"), label),
     ];

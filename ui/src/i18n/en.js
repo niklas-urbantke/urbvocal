@@ -198,6 +198,7 @@ export default {
   },
   common: {
     close: "Close",
+    back: "Back",
     yes: "Yes",
     no: "No",
   },

@@ -15,6 +15,10 @@ export function formatDate(epochSeconds, locale) {
   });
 }
 
+export function formatNumber(value, locale, digits = 1) {
+  return new Intl.NumberFormat(locale, { maximumFractionDigits: digits }).format(value);
+}
+
 export function formatPercent(fraction) {
   return `${Math.round(Math.max(0, Math.min(1, fraction)) * 100)} %`;
 }
