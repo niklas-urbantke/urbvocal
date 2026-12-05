@@ -41,6 +41,7 @@ npm --prefix ui run app:dev                        # App im Entwicklungsmodus
 cd engine && python3 -m pytest -q                  # Engine-Tests (leichte Umgebung reicht)
 cd src-tauri && cargo test                         # Rust-Tests
 tools/build-linux.sh appimage                      # AppImage mit schlanker GStreamer-Auswahl
+packaging/linux/install.sh                         # gebautes AppImage ins Anwendungsmenü
 ```
 
 Oberfläche ohne Desktopfenster testen (setzt eingerichtete Laufzeit voraus):

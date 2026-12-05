@@ -1,0 +1,18 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=urbvocal
+GenericName=Vocal Remover
+GenericName[de]=Gesang entfernen
+Comment=Separate vocals and instruments locally with AI
+Comment[de]=Gesang und Instrumente lokal per KI trennen
+Exec="@EXEC@"
+TryExec=@EXEC@
+Icon=urbvocal
+Terminal=false
+Categories=AudioVideo;Audio;Music;
+Keywords=vocal;remover;karaoke;stems;instrumental;demucs;roformer;
+Keywords[de]=Gesang;entfernen;Karaoke;Spuren;Instrumental;Stimme;
+StartupNotify=true
+StartupWMClass=urbvocal
+SingleMainWindow=true

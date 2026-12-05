@@ -155,6 +155,11 @@ Paketindizes: CUDA 13 (`cu130`, ab Compute Capability 7.5), CUDA 12.6
   Stelle, und `environment.rs` gibt dem AppImage einen eigenen GStreamer-Cache
   (`~/.cache/de.urbantke.urbvocal/`), damit der System-Cache unberührt bleibt.
   Linux-Pakete deshalb immer über `tools/build-linux.sh` bauen.
+- Anpinnen unter KDE: Tauri setzt standardmäßig keine GTK-App-ID, das Fenster
+  meldet sich daher als `urbvocal`. Der Starter muss deshalb `urbvocal.desktop`
+  heißen und `StartupWMClass=urbvocal` tragen, sonst erscheint in der
+  Fensterleiste ein zweites, unverknüpftes Symbol. Installiert wird nach
+  `~/.local/opt/urbvocal/urbvocal.AppImage`, nie aus dem Build-Ordner.
 - Die Spuren lädt der Player über das Asset-Protokoll von Tauri
   (`convertFileSrc`); freigegeben ist nur `$APPDATA/data/jobs/**`.
 - Bildschirmfotos nie vom ganzen Desktop aufnehmen. Dafür gibt es den
@@ -205,3 +210,4 @@ Siehe [`ROADMAP.md`](ROADMAP.md). Wichtigste Punkte:
 | GStreamer im AppImage | 16 Plugins statt 472, Scanner-Pfad, eigener Cache |
 | Einzelne Spur speichern | Speichern-Knopf je Spur im Player, neue Bildschirmfotos |
 | Speichern unter | Speichern-Dialog mit freiem Namen, Endung bestimmt das Format |
+| Anwendungsmenü | `packaging/linux/install.sh`, Starter `urbvocal.desktop` |

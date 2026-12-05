@@ -82,6 +82,21 @@ Das AppImage ausführbar machen und starten:
 chmod +x urbvocal_*_amd64.AppImage
 ```
 
+Ins Anwendungsmenü eintragen (danach lässt sich urbvocal im Startmenü finden
+und an die Fensterleiste anpinnen). Das Skript kopiert das AppImage nach
+`~/.local/opt/urbvocal/` und legt Starter und Symbole für den aktuellen Nutzer
+an; ohne Pfadangabe nimmt es die zuletzt gebaute Fassung:
+
+```bash
+packaging/linux/install.sh urbvocal_0.1.0_amd64.AppImage
+```
+
+Wieder austragen (Daten und Modelle bleiben erhalten):
+
+```bash
+packaging/linux/install.sh --uninstall
+```
+
 Die macOS-Fassung ist nicht signiert. Nach dem Kopieren in den Programme-Ordner
 einmal die Quarantäne-Markierung entfernen:
 
@@ -126,7 +141,8 @@ Darin liegen `runtime/` (Python und PyTorch), `data/models/` (Modelle),
 engine/        KI-Engine in Python: Protokoll, Warteschlange, Trennung, Export
 src-tauri/     Tauri-Hülle in Rust: Hardware-Erkennung, Einrichtung, Engine-Prozess
 ui/            Oberfläche: Vite und Vanilla-JavaScript, Designsystem urbdesign
-tools/         Hilfsskripte: uv laden, Entwicklungsbrücke, Bildschirmfotos
+tools/         Hilfsskripte: uv laden, Linux-Build, Entwicklungsbrücke, Bildschirmfotos
+packaging/     Starter und Installationsskript für das Linux-Anwendungsmenü
 docs/bilder/   Bildschirmfotos für diese Datei
 .github/       CI und Release-Workflow
 ```
