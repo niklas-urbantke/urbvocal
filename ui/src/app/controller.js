@@ -127,12 +127,13 @@ export function showView(view) {
   setState({ view });
 }
 
-export async function exportMix(jobId, gains, targetDir) {
-  const result = await engine.request("export.mix", {
+/** Speichert den Mix (ohne stem) oder eine einzelne Spur unter einem frei gewählten Pfad */
+export async function exportFile(jobId, targetPath, { stem = null, gains = null } = {}) {
+  const result = await engine.request("export.file", {
     id: jobId,
+    target_path: targetPath,
+    stem,
     gains,
-    name: t("export.mixName"),
-    target_dir: targetDir,
     ...encodeOptions(),
   });
   return result.file;

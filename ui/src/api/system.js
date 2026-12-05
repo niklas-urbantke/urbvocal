@@ -1,6 +1,6 @@
 // Dateidialoge und Dateimanager über die Tauri-Plugins.
 
-import { open } from "@tauri-apps/plugin-dialog";
+import { open, save } from "@tauri-apps/plugin-dialog";
 import { openPath, revealItemInDir } from "@tauri-apps/plugin-opener";
 
 export const AUDIO_EXTENSIONS = ["mp3", "wav", "flac", "m4a", "aac", "ogg", "opus", "wma", "aiff", "aif", "webm", "mp4"];
@@ -18,6 +18,22 @@ export async function pickAudioFiles(title) {
 
 export async function pickDirectory(title, defaultPath) {
   const result = await open({ title, directory: true, multiple: false, defaultPath: defaultPath || undefined });
+  return typeof result === "string" ? result : null;
+}
+
+const EXPORT_FORMATS = { wav: "WAV", flac: "FLAC", mp3: "MP3" };
+
+/**
+ * Speichern-Dialog mit vorgeschlagenem Namen. Das gewählte Format steht als
+ * erster Filter oben; eine eingetippte Endung entscheidet am Ende die Engine.
+ */
+export async function pickSaveFile(title, defaultPath, format) {
+  const ordered = [format, ...Object.keys(EXPORT_FORMATS).filter((other) => other !== format)];
+  const result = await save({
+    title,
+    defaultPath,
+    filters: ordered.map((extension) => ({ name: EXPORT_FORMATS[extension], extensions: [extension] })),
+  });
   return typeof result === "string" ? result : null;
 }
 

@@ -23,7 +23,9 @@ nach einem Neustart.
 
 Player mit Wellenform, Lautstärke, Stumm und Solo je Spur. Gespeichert wird
 der eigene Mix, alle Spuren einzeln oder über den Knopf neben einer Spur nur
-diese eine, jeweils als WAV, FLAC oder MP3.
+diese eine, jeweils als WAV, FLAC oder MP3. Mix und einzelne Spuren lassen sich
+im Speichern-Dialog frei benennen; eine eingetippte Endung wie `.mp3` legt das
+Format fest.
 
 ![Einstellungen](docs/bilder/einstellungen.png)
 

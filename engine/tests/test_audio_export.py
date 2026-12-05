@@ -46,3 +46,17 @@ def test_all_muted_is_rejected(tmp_path, write_tone):
 def test_unique_path_appends_counter(tmp_path):
     (tmp_path / "Song - Gesang.wav").write_bytes(b"")
     assert unique_path(tmp_path, "Song - Gesang", "wav").name == "Song - Gesang (2).wav"
+
+
+def test_typed_extension_selects_format(tmp_path):
+    from urbvocal_engine.audio_export import resolve_target_file
+
+    target, options = resolve_target_file(tmp_path / "Mein Mix.MP3", EncodeOptions(format="wav"))
+    assert target.name == "Mein Mix.MP3" and options.format == "mp3"
+
+
+def test_missing_extension_is_appended(tmp_path):
+    from urbvocal_engine.audio_export import resolve_target_file
+
+    target, options = resolve_target_file(tmp_path / "Karaoke Version 2", EncodeOptions(format="flac"))
+    assert target.name == "Karaoke Version 2.flac" and options.format == "flac"

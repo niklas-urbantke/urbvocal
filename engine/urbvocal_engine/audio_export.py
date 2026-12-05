@@ -8,7 +8,7 @@ gleichmäßig abgesenkt statt zu clippen. Das Kodieren übernimmt ffmpeg.
 from __future__ import annotations
 
 import tempfile
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 import numpy as np
@@ -116,6 +116,18 @@ def render_mix(inputs: list[MixInput], target: Path, options: EncodeOptions) -> 
                 out.write(block * scale)
         run_ffmpeg(["-i", str(intermediate), *_encoder_args(options), str(target)])
     return target
+
+
+def resolve_target_file(target: Path, options: EncodeOptions) -> tuple[Path, EncodeOptions]:
+    """Abgleich von Dateiname und Format beim Speichern unter einem eigenen Namen.
+
+    Trägt der Nutzer eine bekannte Endung ein (etwa "Mein Mix.mp3"), gilt dieses
+    Format. Fehlt eine solche Endung, wird die des gewählten Formats angehängt.
+    """
+    suffix = target.suffix.lower().lstrip(".")
+    if suffix in FORMATS:
+        return target, replace(options, format=suffix)
+    return target.with_name(f"{target.name}.{options.extension}"), options
 
 
 def unique_path(directory: Path, stem: str, extension: str) -> Path:

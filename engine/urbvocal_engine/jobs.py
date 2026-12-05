@@ -21,7 +21,7 @@ from pathlib import Path
 from typing import Callable
 
 from . import progress
-from .audio_export import EncodeOptions, MixInput, render_mix, unique_path
+from .audio_export import EncodeOptions, MixInput, render_mix, resolve_target_file, unique_path
 from .presets import resolve_preset
 from .separation import SeparationService
 
@@ -125,10 +125,21 @@ def export_stems(job: Job, stems: list[str], labels: dict[str, str], target_dir:
     return written
 
 
-def export_mix(job: Job, gains: dict[str, float], name: str, target_dir: Path, options: EncodeOptions) -> str:
-    """Schreibt den eigenen Mix mit den Pegeln aus dem Mixer."""
-    inputs = [MixInput(Path(path), float(gains.get(stem, 1.0))) for stem, path in job.stems.items()]
-    target = unique_path(target_dir, f"{job.title} - {name}", options.extension)
+def export_file(job: Job, target: Path, options: EncodeOptions, stem: str | None = None, gains: dict[str, float] | None = None) -> str:
+    """Schreibt eine einzelne Datei an den Pfad aus dem Speichern-Dialog.
+
+    Mit stem nur diese Spur, sonst den eigenen Mix mit den Pegeln aus dem Mixer.
+    Eine vorhandene Datei wird überschrieben; das hat der Dialog bereits bestätigt.
+    """
+    target, options = resolve_target_file(target, options)
+    if stem is not None:
+        source = job.stems.get(stem)
+        if not source:
+            raise KeyError(stem)
+        inputs = [MixInput(Path(source), 1.0)]
+    else:
+        gains = gains or {}
+        inputs = [MixInput(Path(path), float(gains.get(name, 1.0))) for name, path in job.stems.items()]
     render_mix(inputs, target, options)
     return str(target)
 

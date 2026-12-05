@@ -2,6 +2,15 @@
 // Liegt in window.__devPick ein Wert bereit (etwa aus einem Testskript), wird er
 // einmalig verwendet; sonst fragt ein Eingabefeld nach dem Pfad.
 
+export async function save({ title, defaultPath } = {}) {
+  if (window.__devPick !== undefined) {
+    const value = window.__devPick;
+    delete window.__devPick;
+    return value;
+  }
+  return window.prompt(`${title || ""}\nDateipfad`, defaultPath || "") || null;
+}
+
 export async function open({ title, multiple, directory } = {}) {
   if (window.__devPick !== undefined) {
     const value = window.__devPick;

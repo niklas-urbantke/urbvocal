@@ -1,11 +1,14 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Rechte des Hauptfensters: eigene Aufrufe, Datei- und Ordnerauswahl sowie das Öffnen von Ordnern im Dateimanager.",
-  "windows": ["main"],
+  "description": "Rechte des Hauptfensters: eigene Aufrufe, Datei- und Ordnerauswahl, Speichern-Dialog sowie das Öffnen von Ordnern im Dateimanager.",
+  "windows": [
+    "main"
+  ],
   "permissions": [
     "core:default",
     "dialog:allow-open",
+    "dialog:allow-save",
     "opener:allow-reveal-item-in-dir",
     "opener:allow-open-path",
     "opener:allow-open-url"

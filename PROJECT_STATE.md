@@ -81,8 +81,9 @@ ui/src/
    Ereignisse an die Hörer im Controller.
 
 Methoden der Engine: `ping`, `system.info`, `presets.list`, `models.list`,
-`jobs.list`, `jobs.add`, `jobs.cancel`, `jobs.remove`, `export.stems`,
-`export.mix`, `shutdown`. Ereignisse: `engine.ready`, `job.updated`,
+`jobs.list`, `jobs.add`, `jobs.cancel`, `jobs.remove`, `export.stems` (alle
+gewählten Spuren in einen Ordner), `export.file` (Mix oder eine Spur an einen
+frei gewählten Pfad), `shutdown`. Ereignisse: `engine.ready`, `job.updated`,
 `job.progress`, `job.removed`.
 
 ### KI-Laufzeit
@@ -203,3 +204,4 @@ Siehe [`ROADMAP.md`](ROADMAP.md). Wichtigste Punkte:
 | Player ohne Einfrieren | Worker für WAV und Wellenform, Wellenform als SVG |
 | GStreamer im AppImage | 16 Plugins statt 472, Scanner-Pfad, eigener Cache |
 | Einzelne Spur speichern | Speichern-Knopf je Spur im Player, neue Bildschirmfotos |
+| Speichern unter | Speichern-Dialog mit freiem Namen, Endung bestimmt das Format |

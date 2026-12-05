@@ -2,8 +2,8 @@
 // Stumm und Solo, dazu Transportleiste und Speichern von Mix oder Einzelspuren.
 
 import { readStem } from "../api/engine.js";
-import { pickDirectory, reveal } from "../api/system.js";
-import { closePlayer, exportMix, exportStems } from "../app/controller.js";
+import { pickDirectory, pickSaveFile, reveal } from "../api/system.js";
+import { closePlayer, exportFile, exportStems } from "../app/controller.js";
 import { StemMixer } from "../audio/mixer.js";
 import { Waveform } from "../audio/waveform.js";
 import { stemLabel, t } from "../i18n/index.js";
@@ -11,7 +11,7 @@ import { getSettings, updateSettings } from "../state/settings.js";
 import { getState } from "../state/store.js";
 import { withTimeout } from "../util/async.js";
 import { h, mount } from "../util/dom.js";
-import { baseName, formatTime } from "../util/format.js";
+import { baseName, dirName, formatTime } from "../util/format.js";
 import { icon } from "../util/icon.js";
 import { exportOptions } from "./export-options.js";
 import { showToast } from "./toast.js";
@@ -89,7 +89,11 @@ export function createPlayerView() {
         type: "button",
         title: saveLabel,
         "aria-label": saveLabel,
-        onClick: () => runExport((folder) => exportStems(job.id, [name], folder)),
+        onClick: () =>
+          runExport(
+            () => chooseFile(saveLabel, stemLabel(name)),
+            async (target) => [await exportFile(job.id, target, { stem: name })],
+          ),
       },
       icon("download", "icon--sm"),
     );
@@ -123,21 +127,32 @@ export function createPlayerView() {
     );
   };
 
-  const targetDirectory = async () => {
-    const settings = getSettings();
-    const folder = await pickDirectory(t("export.chooseTarget"), settings.outputDir);
+  // Mehrere Dateien: nur den Zielordner wählen
+  const chooseFolder = async () => {
+    const folder = await pickDirectory(t("export.chooseTarget"), getSettings().outputDir);
     if (folder) updateSettings({ outputDir: folder });
     return folder;
   };
 
-  const runExport = async (task) => {
+  // Eine Datei: Speichern-Dialog mit vorgeschlagenem, änderbarem Namen
+  const chooseFile = async (title, label) => {
+    const settings = getSettings();
+    const name = `${job.title} - ${label}.${settings.format}`;
+    const separator = settings.outputDir.includes("\\") ? "\\" : "/";
+    const suggestion = settings.outputDir ? `${settings.outputDir}${separator}${name}` : name;
+    const target = await pickSaveFile(title, suggestion, settings.format);
+    if (target) updateSettings({ outputDir: dirName(target) });
+    return target;
+  };
+
+  const runExport = async (pickTarget, task) => {
     if (busy) return;
-    const folder = await targetDirectory();
-    if (!folder) return;
+    const target = await pickTarget();
+    if (!target) return;
     busy = true;
     renderExport();
     try {
-      const files = await task(folder);
+      const files = await task(target);
       const message = files.length === 1 ? t("export.saved", { name: baseName(files[0]) }) : t("export.savedMany", { count: files.length });
       showToast(message, "success");
       if (files[0]) reveal(files[0]);
@@ -165,7 +180,11 @@ export function createPlayerView() {
               class: ["btn btn--primary", busy && "is-loading"],
               type: "button",
               disabled: busy,
-              onClick: () => runExport(async (folder) => [await exportMix(job.id, mixer.effectiveGains(), folder)]),
+              onClick: () =>
+                runExport(
+                  () => chooseFile(t("export.saveMix"), t("export.mixName")),
+                  async (target) => [await exportFile(job.id, target, { gains: mixer.effectiveGains() })],
+                ),
             },
             icon("download", "icon--sm"),
             t("export.saveMix"),
@@ -176,7 +195,7 @@ export function createPlayerView() {
               class: ["btn btn--secondary", busy && "is-loading"],
               type: "button",
               disabled: busy,
-              onClick: () => runExport((folder) => exportStems(job.id, stems, folder)),
+              onClick: () => runExport(chooseFolder, (folder) => exportStems(job.id, stems, folder)),
             },
             icon("layout", "icon--sm"),
             t("export.saveStems"),

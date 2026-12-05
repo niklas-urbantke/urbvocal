@@ -16,7 +16,7 @@ from typing import Any, Callable
 from . import __version__
 from .audio_export import EncodeOptions
 from .devices import describe_device
-from .jobs import AutoExport, JobManager, export_mix, export_stems
+from .jobs import AutoExport, JobManager, export_file, export_stems
 from .paths import EnginePaths
 from .presets import DEFAULT_PRESET_ID, PRESETS
 from .protocol import Channel, EngineError, Request
@@ -66,11 +66,11 @@ class Server:
             "jobs.cancel": self._jobs_cancel,
             "jobs.remove": self._jobs_remove,
             "export.stems": self._export_stems,
-            "export.mix": self._export_mix,
+            "export.file": self._export_file,
             "shutdown": self._shutdown,
         }
         # Diese Methoden laufen im Hintergrund und antworten, sobald sie fertig sind
-        self._background = {"export.stems", "export.mix", "models.list", "system.info"}
+        self._background = {"export.stems", "export.file", "models.list", "system.info"}
 
     # Schleife ----------------------------------------------------------------
 
@@ -183,13 +183,13 @@ class Server:
         target_dir = Path(str(_require(params, "target_dir")))
         return {"files": export_stems(job, stems, labels, target_dir, _encode_options(params))}
 
-    def _export_mix(self, params: dict[str, Any]) -> dict:
+    def _export_file(self, params: dict[str, Any]) -> dict:
         job = self._jobs.get(str(_require(params, "id")))
+        target = Path(str(_require(params, "target_path")))
+        stem = params.get("stem")
         gains = {str(k): float(v) for k, v in (params.get("gains") or {}).items()}
-        name = str(params.get("name") or "Mix")
-        target_dir = Path(str(_require(params, "target_dir")))
         try:
-            path = export_mix(job, gains, name, target_dir, _encode_options(params))
+            path = export_file(job, target, _encode_options(params), stem=str(stem) if stem else None, gains=gains)
         except ValueError as exc:
             raise EngineError("invalid_mix", str(exc)) from exc
         return {"file": path}
