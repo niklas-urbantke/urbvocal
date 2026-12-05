@@ -85,7 +85,13 @@
 
 .track__buttons {
   display: flex;
+  align-items: center;
   gap: var(--space-2);
+}
+
+/* Speichern-Knopf rechts außen in der Kopfzeile der Spur */
+.track__save {
+  margin-left: auto;
 }
 
 .track__volume-row {

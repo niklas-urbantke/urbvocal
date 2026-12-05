@@ -22,7 +22,8 @@ nach einem Neustart.
 ![Player mit Mixer](docs/bilder/player.png)
 
 Player mit Wellenform, Lautstärke, Stumm und Solo je Spur. Gespeichert wird
-entweder der eigene Mix oder jede Spur einzeln, als WAV, FLAC oder MP3.
+der eigene Mix, alle Spuren einzeln oder über den Knopf neben einer Spur nur
+diese eine, jeweils als WAV, FLAC oder MP3.
 
 ![Einstellungen](docs/bilder/einstellungen.png)
 
@@ -46,7 +47,7 @@ Variante für die erkannte Grafikkarte vor.
 - Stapelverarbeitung mit Warteschlange, optional mit automatischem Speichern in
   einen Zielordner
 - Mixer mit Wellenform pro Spur, Export als WAV (16/24 Bit), FLAC (16/24 Bit)
-  oder MP3 (192 bis 320 kbit/s)
+  oder MP3 (192 bis 320 kbit/s): eigener Mix, alle Spuren oder eine einzelne
 - Oberfläche auf Deutsch und Englisch, helles und dunkles Erscheinungsbild
 
 ## Geschwindigkeit

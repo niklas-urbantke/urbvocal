@@ -80,6 +80,19 @@ export function createPlayerView() {
     const volumeValue = h("span", { class: "track__volume-value" }, "100 %");
     const muteButton = h("button", { class: "btn btn--ghost btn--sm track__toggle", type: "button", onClick: () => mixer.setMuted(name, !mixer.trackState(name).muted) }, t("player.mute"));
     const soloButton = h("button", { class: "btn btn--ghost btn--sm track__toggle", type: "button", onClick: () => mixer.setSolo(name, !mixer.trackState(name).solo) }, t("player.solo"));
+    // Nur diese eine Spur speichern, im gewählten Format
+    const saveLabel = t("export.saveStem", { stem: stemLabel(name) });
+    const saveButton = h(
+      "button",
+      {
+        class: "btn btn--ghost btn--sm btn--icon track__save",
+        type: "button",
+        title: saveLabel,
+        "aria-label": saveLabel,
+        onClick: () => runExport((folder) => exportStems(job.id, [name], folder)),
+      },
+      icon("download", "icon--sm"),
+    );
 
     const row = h("div", { class: `track track--${name}` });
     trackControls.set(name, {
@@ -103,7 +116,7 @@ export function createPlayerView() {
         "div",
         { class: "track__head" },
         h("span", { class: `track__name track__name--${name}` }, stemLabel(name)),
-        h("div", { class: "track__buttons" }, muteButton, soloButton),
+        h("div", { class: "track__buttons" }, muteButton, soloButton, saveButton),
         h("div", { class: "track__volume-row" }, icon("volume", "icon--xs"), volume, volumeValue),
       ),
       h("div", { class: "track__wave" }, waveform.element),

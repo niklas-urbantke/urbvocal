@@ -99,8 +99,14 @@ async function main() {
     const exited = new Promise((resolve) => browser.once("exit", resolve));
     browser.kill();
     await exited;
-    // Hilfsprozesse von Chromium schreiben kurz nach; daher mit Wiederholung
-    rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 });
+    // Hilfsprozesse von Chromium schreiben kurz nach; kurz warten und das
+    // Aufräumen nicht zum Fehler des ganzen Laufs machen
+    await sleep(1000);
+    try {
+      rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 });
+    } catch {
+      console.warn(`Temporäres Profil bleibt liegen: ${profile}`);
+    }
   }
 }
 

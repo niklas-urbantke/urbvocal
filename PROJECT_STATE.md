@@ -202,3 +202,4 @@ Siehe [`ROADMAP.md`](ROADMAP.md). Wichtigste Punkte:
 | Node.js 24 | Workflows mit Actions für Node 24, `.nvmrc`, `engines` |
 | Player ohne Einfrieren | Worker für WAV und Wellenform, Wellenform als SVG |
 | GStreamer im AppImage | 16 Plugins statt 472, Scanner-Pfad, eigener Cache |
+| Einzelne Spur speichern | Speichern-Knopf je Spur im Player, neue Bildschirmfotos |
