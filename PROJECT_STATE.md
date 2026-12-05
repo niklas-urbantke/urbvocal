@@ -23,6 +23,8 @@ Silicon (dmg).
 |---|---|---|
 | App-Hülle | Tauri 2, Rust | kleine Pakete, alle drei Systeme |
 | Oberfläche | Vite und Vanilla-JavaScript, ohne Framework | wie urblightning, wenig Abhängigkeiten |
+| Node.js | Version 24 (`.nvmrc`, `engines`, Workflows) | aktuelle LTS, Actions laufen unter Node 24 |
+| Player-Daten | WAV-Leser in `ui/src/audio/wav.js`, Laden über das Asset-Protokoll | unabhängig von GStreamer, kein Umweg über den Befehlskanal |
 | KI | audio-separator 0.49.1 (RoFormer, MDX, Demucs) | breitester Modellkatalog, MIT |
 | Laufzeit | Einrichtung beim ersten Start mit uv | Installer bleibt klein, GPU-Variante passt zur Hardware |
 | Repo | GitHub privat (`origin`) und Forgejo (`localgit`) | Vorgabe des Nutzers |
@@ -130,6 +132,14 @@ Paketindizes: CUDA 13 (`cu130`, ab Compute Capability 7.5), CUDA 12.6
   und `PATH` auf das eingehängte Dateisystem. Kindprozesse entstehen deshalb nur
   über `child_process::command()`, das diese Werte entfernt; sonst startet die
   Engine im AppImage nicht.
+- Unter WebKitGTK hängt `decodeAudioData` von GStreamer ab. Fehlen die
+  Plugins (etwa im AppImage), kommt weder Ergebnis noch Fehler, der Player
+  wartete ewig. Deshalb liest `ui/src/audio/wav.js` die WAV-Spuren selbst, das
+  AppImage bringt GStreamer für die Wiedergabe mit
+  (`bundleMediaFramework`), und der Player bricht nach 60 Sekunden mit einer
+  Meldung ab. Das Bündeln von GStreamer braucht `patchelf` auf dem Bau-Rechner.
+- Die Spuren lädt der Player über das Asset-Protokoll von Tauri
+  (`convertFileSrc`); freigegeben ist nur `$APPDATA/data/jobs/**`.
 - Bildschirmfotos nie vom ganzen Desktop aufnehmen. Dafür gibt es den
   Browsermodus mit `tools/screenshots.mjs`.
 
@@ -172,3 +182,5 @@ Siehe [`ROADMAP.md`](ROADMAP.md). Wichtigste Punkte:
 | Oberfläche, Bildschirmfotos | Dezimalkomma, Szenarien, `tools/screenshots.mjs` |
 | Workflows | Release für drei Systeme, CI, Aufräumen der Actions |
 | Doku | README, dieser Stand, Roadmap, Lizenz |
+| Player unter WebKitGTK | eigener WAV-Leser, Asset-Protokoll, GStreamer im AppImage, Zeitgrenze |
+| Node.js 24 | Workflows mit Actions für Node 24, `.nvmrc`, `engines` |

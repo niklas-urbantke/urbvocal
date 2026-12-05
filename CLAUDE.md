@@ -35,6 +35,7 @@ nichts, insbesondere keinen alten Chatverlauf.
 
 ```bash
 tools/fetch-uv.sh                                  # uv als Sidecar holen (einmalig)
+nvm use                                            # Node.js 24 laut .nvmrc
 npm --prefix ui install                            # Abhängigkeiten der Oberfläche
 npm --prefix ui run app:dev                        # App im Entwicklungsmodus
 cd engine && python3 -m pytest -q                  # Engine-Tests (leichte Umgebung reicht)

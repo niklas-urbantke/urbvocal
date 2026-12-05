@@ -135,8 +135,9 @@ stdin und stdout durch. Einzelheiten stehen in
 
 ## Entwicklung
 
-Voraussetzungen: Rust (stable), Node.js 22, unter Linux die Tauri-Pakete
-(`webkit2gtk-4.1`, `libappindicator`, `librsvg`).
+Voraussetzungen: Rust (stable), Node.js 24 (siehe `.nvmrc`), unter Linux die
+Tauri-Pakete (`webkit2gtk-4.1`, `libappindicator`, `librsvg`) und für das
+AppImage `patchelf`.
 
 ```bash
 tools/fetch-uv.sh
