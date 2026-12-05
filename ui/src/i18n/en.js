@@ -146,6 +146,7 @@ export default {
     volume: "Volume",
     resetMix: "Reset mix",
     loadFailed: "The stems could not be loaded.",
+    loadTimeout: "Loading the stems timed out.",
   },
   export: {
     title: "Save",

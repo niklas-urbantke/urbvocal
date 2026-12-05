@@ -1,31 +1,12 @@
-//! Dateizugriffe für den Player.
+//! Pfade der App für die Oberfläche (Einstellungen, Ordner öffnen).
 //!
-//! Die Oberfläche lädt die getrennten Spuren über read_stem als Binärdaten.
-//! Erlaubt sind nur Dateien unterhalb des Auftragsordners, damit dieser
-//! Befehl nicht zum Lesen beliebiger Dateien missbraucht werden kann.
+//! Die getrennten Spuren lädt der Player nicht über einen Befehl, sondern
+//! direkt über das Asset-Protokoll von Tauri. Dessen Freigabe ist in
+//! tauri.conf.json auf den Auftragsordner beschränkt.
 
-use std::path::PathBuf;
-
-use tauri::ipc::Response;
 use tauri::State;
 
-use crate::error::{AppError, AppResult};
 use crate::state::AppState;
-
-#[tauri::command]
-pub async fn read_stem(state: State<'_, AppState>, path: String) -> AppResult<Response> {
-    let jobs_dir = state.paths.jobs_dir();
-    std::fs::create_dir_all(&jobs_dir)?;
-    let jobs_dir = jobs_dir.canonicalize()?;
-    let requested = PathBuf::from(&path).canonicalize()?;
-    if !requested.starts_with(&jobs_dir) {
-        return Err(AppError::Forbidden(path));
-    }
-    let bytes = tauri::async_runtime::spawn_blocking(move || std::fs::read(requested))
-        .await
-        .map_err(|e| AppError::Io(std::io::Error::other(e.to_string())))??;
-    Ok(Response::new(bytes))
-}
 
 #[tauri::command]
 pub fn app_paths(state: State<'_, AppState>) -> serde_json::Value {

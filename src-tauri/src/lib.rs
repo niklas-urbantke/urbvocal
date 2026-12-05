@@ -3,7 +3,7 @@
 //! Aufgaben der Rust-Seite:
 //! - KI-Laufzeit beim ersten Start mit uv einrichten (runtime)
 //! - Engine-Prozess starten, Anfragen durchreichen, Ereignisse melden (engine)
-//! - getrennte Spuren für den Player bereitstellen (commands::files)
+//! - Pfade für die Oberfläche bereitstellen (commands::files)
 
 mod child_process;
 mod commands;
@@ -43,7 +43,6 @@ pub fn run() {
             commands::engine::engine_send,
             commands::engine::engine_running,
             commands::engine::engine_stop,
-            commands::files::read_stem,
             commands::files::app_paths,
         ])
         .build(tauri::generate_context!())

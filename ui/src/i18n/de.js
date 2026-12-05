@@ -147,6 +147,7 @@ export default {
     volume: "Lautstärke",
     resetMix: "Mix zurücksetzen",
     loadFailed: "Die Spuren konnten nicht geladen werden.",
+    loadTimeout: "Zeitüberschreitung beim Laden der Spuren.",
   },
   export: {
     title: "Speichern",

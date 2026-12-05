@@ -5,7 +5,7 @@
 // id der wartenden Anfrage zugeordnet. Alles ohne id ist ein Ereignis der
 // Engine (Fortschritt, Statuswechsel) und geht an die registrierten Hörer.
 
-import { invoke } from "@tauri-apps/api/core";
+import { convertFileSrc, invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 
 class EngineError extends Error {
@@ -103,7 +103,9 @@ class EngineClient {
 
 export const engine = new EngineClient();
 
-/** Lädt eine getrennte Spur als ArrayBuffer für den Player */
-export function readStem(path) {
-  return invoke("read_stem", { path });
+/** Lädt eine getrennte Spur als ArrayBuffer über das Asset-Protokoll */
+export async function readStem(path) {
+  const response = await fetch(convertFileSrc(path));
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  return response.arrayBuffer();
 }

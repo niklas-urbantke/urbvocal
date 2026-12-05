@@ -3,10 +3,10 @@
 import { BRIDGE_URL, bridgeInvoke } from "./bridge.js";
 
 export async function invoke(cmd, args = {}) {
-  if (cmd === "read_stem") {
-    const response = await fetch(`${BRIDGE_URL}/stem?path=${encodeURIComponent(args.path)}`);
-    if (!response.ok) throw { code: "forbidden", message: `HTTP ${response.status}` };
-    return response.arrayBuffer();
-  }
   return bridgeInvoke(cmd, args);
+}
+
+/** Wie das Asset-Protokoll der App: Dateien aus dem Auftragsordner über die Brücke */
+export function convertFileSrc(path) {
+  return `${BRIDGE_URL}/stem?path=${encodeURIComponent(path)}`;
 }

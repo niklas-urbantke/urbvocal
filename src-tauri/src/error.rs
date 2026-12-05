@@ -19,8 +19,6 @@ pub enum AppError {
     InstallFailed(String),
     #[error("Die Engine läuft nicht")]
     EngineNotRunning,
-    #[error("Zugriff verweigert: {0}")]
-    Forbidden(String),
     #[error("{0}")]
     Tauri(#[from] tauri::Error),
 }
@@ -34,7 +32,6 @@ impl AppError {
             AppError::InstallRunning => "install_running",
             AppError::InstallFailed(_) => "install_failed",
             AppError::EngineNotRunning => "engine_not_running",
-            AppError::Forbidden(_) => "forbidden",
             AppError::Tauri(_) => "tauri",
         }
     }

@@ -5,6 +5,8 @@
 // Zeitpunkt gestartet, dadurch bleiben die Spuren sampelgenau synchron.
 // Quellknoten sind in Web Audio Einwegobjekte: Pause und Sprung erzeugen sie neu.
 
+import { wavToAudioBuffer } from "./wav.js";
+
 export class StemMixer {
   constructor() {
     this.context = new AudioContext();
@@ -25,7 +27,7 @@ export class StemMixer {
     await Promise.all(
       stems.map(async ({ name, path }) => {
         const data = await loader(path);
-        const buffer = await this.context.decodeAudioData(data);
+        const buffer = wavToAudioBuffer(this.context, data);
         const gain = this.context.createGain();
         gain.connect(this.master);
         this.tracks.set(name, { buffer, gain, volume: 1, muted: false, solo: false, source: null });

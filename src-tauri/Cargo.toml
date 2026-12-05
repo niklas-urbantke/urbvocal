@@ -21,7 +21,8 @@ custom-protocol = ["tauri/custom-protocol"]
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
-tauri = { version = "2", features = [] }
+# protocol-asset: der Player lädt die Spuren direkt als Datei statt über den Befehlskanal
+tauri = { version = "2", features = ["protocol-asset"] }
 tauri-plugin-dialog = "2"
 tauri-plugin-opener = "2"
 # Ein zweiter Start holt nur das vorhandene Fenster nach vorn. Zwei Instanzen

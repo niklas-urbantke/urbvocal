@@ -9,12 +9,14 @@ import { Waveform } from "../audio/waveform.js";
 import { stemLabel, t } from "../i18n/index.js";
 import { getSettings, updateSettings } from "../state/settings.js";
 import { getState } from "../state/store.js";
+import { withTimeout } from "../util/async.js";
 import { h, mount } from "../util/dom.js";
 import { baseName, formatTime } from "../util/format.js";
 import { icon } from "../util/icon.js";
 import { exportOptions } from "./export-options.js";
 import { showToast } from "./toast.js";
 
+const LOAD_TIMEOUT_MS = 60_000;
 const STEM_ORDER = ["vocals", "instrumental", "drums", "bass", "guitar", "piano", "other"];
 
 function sortStems(names) {
@@ -212,11 +214,15 @@ export function createPlayerView() {
   };
   document.addEventListener("keydown", onKey);
 
-  mixer
-    .load(
+  // Spuren laden; hängt etwas (Dateizugriff, Audiogerät), lieber eine klare Meldung als ewiges Warten
+  withTimeout(
+    mixer.load(
       stems.map((name) => ({ name, path: job.stems[name] })),
       readStem,
-    )
+    ),
+    LOAD_TIMEOUT_MS,
+    t("player.loadTimeout"),
+  )
     .then(() => {
       mount(tracksBox, ...stems.map(trackRow));
       playButton.disabled = false;
