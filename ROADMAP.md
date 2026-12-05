@@ -3,7 +3,7 @@
 Sortiert vom einfachsten zum aufwendigsten Vorhaben. Was erledigt ist, wandert
 nach [`PROJECT_STATE.md`](PROJECT_STATE.md).
 
-Stand: 03.12.2026
+Stand: 05.12.2026
 
 ## Erledigt
 
@@ -12,6 +12,8 @@ Stand: 03.12.2026
   Release-Workflow mit Aufräumen, README mit Bildschirmfotos.
 - **Erster Push** (03.12.2026): GitHub privat (`origin`) und Forgejo
   (`localgit`).
+- **Player flüssig im AppImage** (05.12.2026): WAV im Web Worker, Wellenform als
+  SVG, schlanke GStreamer-Auswahl mit eigenem Cache, Node.js 24.
 
 ## 1. Erstes Release
 
