@@ -8,6 +8,7 @@
 mod child_process;
 mod commands;
 mod engine;
+mod environment;
 mod error;
 mod paths;
 mod runtime;
@@ -19,6 +20,8 @@ use paths::AppPaths;
 use state::AppState;
 
 pub fn run() {
+    environment::prepare();
+
     let app = tauri::Builder::default()
         .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
             if let Some(window) = app.get_webview_window("main") {

@@ -178,10 +178,11 @@ cd engine && python3 -m pytest -q
 cd src-tauri && cargo test
 ```
 
-Ein lokales AppImage baut:
+Ein lokales AppImage baut (mit schlanker GStreamer-Auswahl für die
+Audioausgabe):
 
 ```bash
-cd src-tauri && ../ui/node_modules/.bin/tauri build --bundles appimage
+tools/build-linux.sh appimage
 ```
 
 ## Release

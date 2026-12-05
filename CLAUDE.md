@@ -40,7 +40,7 @@ npm --prefix ui install                            # Abhängigkeiten der Oberfl�
 npm --prefix ui run app:dev                        # App im Entwicklungsmodus
 cd engine && python3 -m pytest -q                  # Engine-Tests (leichte Umgebung reicht)
 cd src-tauri && cargo test                         # Rust-Tests
-cd src-tauri && ../ui/node_modules/.bin/tauri build --bundles appimage
+tools/build-linux.sh appimage                      # AppImage mit schlanker GStreamer-Auswahl
 ```
 
 Oberfläche ohne Desktopfenster testen (setzt eingerichtete Laufzeit voraus):

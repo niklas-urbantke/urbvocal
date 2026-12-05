@@ -145,6 +145,15 @@ Paketindizes: CUDA 13 (`cu130`, ab Compute Capability 7.5), CUDA 12.6
   Canvas über die GPU). Die Wellenform ist deshalb ein SVG. Testen lässt sich
   die echte Engine mit `/usr/lib/webkit2gtk-4.1/MiniBrowser` und dem
   Browsermodus (`?screen=player`), Chromium zeigt solche Fehler nicht.
+- Kurzes Einfrieren beim Öffnen eines Projekts im AppImage: linuxdeploy packte
+  alle GStreamer-Plugins des Systems ein (472 auf Arch), fand aber
+  `gst-plugin-scanner` nicht (falscher Pfad auf Arch). Weil das AppImage bei
+  jedem Start anders eingehängt ist, durchsuchte GStreamer beim ersten
+  Audiozugriff alle Plugins neu, im Prozess der Oberfläche. Abhilfe:
+  `tools/build-linux.sh` packt nur 16 Plugins und den Scanner an die richtige
+  Stelle, und `environment.rs` gibt dem AppImage einen eigenen GStreamer-Cache
+  (`~/.cache/de.urbantke.urbvocal/`), damit der System-Cache unberührt bleibt.
+  Linux-Pakete deshalb immer über `tools/build-linux.sh` bauen.
 - Die Spuren lädt der Player über das Asset-Protokoll von Tauri
   (`convertFileSrc`); freigegeben ist nur `$APPDATA/data/jobs/**`.
 - Bildschirmfotos nie vom ganzen Desktop aufnehmen. Dafür gibt es den
@@ -192,3 +201,4 @@ Siehe [`ROADMAP.md`](ROADMAP.md). Wichtigste Punkte:
 | Player unter WebKitGTK | eigener WAV-Leser, Asset-Protokoll, GStreamer im AppImage, Zeitgrenze |
 | Node.js 24 | Workflows mit Actions für Node 24, `.nvmrc`, `engines` |
 | Player ohne Einfrieren | Worker für WAV und Wellenform, Wellenform als SVG |
+| GStreamer im AppImage | 16 Plugins statt 472, Scanner-Pfad, eigener Cache |
