@@ -1,5 +1,5 @@
 /* Player mit Mixer. Jede Spur hat eine eigene Farbe aus den Tönen des
-   Designsystems; das Canvas liest sie über --wave-color und --wave-played. */
+   Designsystems; die SVG-Wellenform färbt sich über --wave-color und --wave-played. */
 
 .player {
   display: flex;
@@ -117,6 +117,14 @@
   cursor: pointer;
   --wave-color: var(--tone-slate-line);
   --wave-played: var(--tone-slate);
+}
+
+.waveform__bars {
+  fill: var(--wave-color);
+}
+
+.waveform__played {
+  fill: var(--wave-played);
 }
 
 .waveform--vocals {

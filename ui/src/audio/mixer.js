@@ -5,7 +5,7 @@
 // Zeitpunkt gestartet, dadurch bleiben die Spuren sampelgenau synchron.
 // Quellknoten sind in Web Audio Einwegobjekte: Pause und Sprung erzeugen sie neu.
 
-import { wavToAudioBuffer } from "./wav.js";
+import { decodeStem } from "./decoder.js";
 
 export class StemMixer {
   constructor() {
@@ -27,10 +27,13 @@ export class StemMixer {
     await Promise.all(
       stems.map(async ({ name, path }) => {
         const data = await loader(path);
-        const buffer = wavToAudioBuffer(this.context, data);
+        // Einlesen und Wellenform im Worker; hier nur noch in den AudioBuffer kopieren
+        const decoded = await decodeStem(data);
+        const buffer = this.context.createBuffer(decoded.channels.length, Math.max(1, decoded.frames), decoded.sampleRate);
+        decoded.channels.forEach((samples, channel) => buffer.copyToChannel(samples, channel));
         const gain = this.context.createGain();
         gain.connect(this.master);
-        this.tracks.set(name, { buffer, gain, volume: 1, muted: false, solo: false, source: null });
+        this.tracks.set(name, { buffer, peaks: decoded.peaks, gain, volume: 1, muted: false, solo: false, source: null });
         this.duration = Math.max(this.duration, buffer.duration);
         onProgress(++done / stems.length);
       }),
@@ -125,8 +128,8 @@ export class StemMixer {
     return track ? { volume: track.volume, muted: track.muted, solo: track.solo } : null;
   }
 
-  buffer(name) {
-    return this.tracks.get(name)?.buffer ?? null;
+  peaks(name) {
+    return this.tracks.get(name)?.peaks ?? new Float32Array(0);
   }
 
   /** Tatsächlich wirksame Pegel, so wie sie auch für den Export gelten */

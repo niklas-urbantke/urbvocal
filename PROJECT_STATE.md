@@ -25,6 +25,8 @@ Silicon (dmg).
 | Oberfläche | Vite und Vanilla-JavaScript, ohne Framework | wie urblightning, wenig Abhängigkeiten |
 | Node.js | Version 24 (`.nvmrc`, `engines`, Workflows) | aktuelle LTS, Actions laufen unter Node 24 |
 | Player-Daten | WAV-Leser in `ui/src/audio/wav.js`, Laden über das Asset-Protokoll | unabhängig von GStreamer, kein Umweg über den Befehlskanal |
+| Player-Leistung | Dekodieren und Wellenform im Web Worker, ein Worker je Spur | Oberfläche bleibt beim Öffnen bedienbar |
+| Wellenform | SVG mit clipPath für den gespielten Teil | Canvas blieb im AppImage-WebKit leer |
 | KI | audio-separator 0.49.1 (RoFormer, MDX, Demucs) | breitester Modellkatalog, MIT |
 | Laufzeit | Einrichtung beim ersten Start mit uv | Installer bleibt klein, GPU-Variante passt zur Hardware |
 | Repo | GitHub privat (`origin`) und Forgejo (`localgit`) | Vorgabe des Nutzers |
@@ -60,7 +62,8 @@ ui/src/
   app/controller.js  alle Abläufe; Ansichten rufen nur diese Aktionen auf
   state/           store.js (Zustand), settings.js (localStorage)
   api/             engine.js (Client mit id-Zuordnung), runtime.js, system.js
-  audio/           mixer.js (Web Audio), waveform.js (Canvas)
+  audio/           mixer.js (Web Audio), decoder.js und decode-worker.js
+                   (Worker), wav.js, peaks.js, waveform.js (SVG)
   components/      eine Datei je Ansicht oder Baustein
   i18n/            de.js, en.js, index.js
   styles/          urbdesign/ (unverändert übernommen) und je Bereich eine Datei
@@ -138,6 +141,10 @@ Paketindizes: CUDA 13 (`cu130`, ab Compute Capability 7.5), CUDA 12.6
   AppImage bringt GStreamer für die Wiedergabe mit
   (`bundleMediaFramework`), und der Player bricht nach 60 Sekunden mit einer
   Meldung ab. Das Bündeln von GStreamer braucht `patchelf` auf dem Bau-Rechner.
+- Canvas-Flächen blieben im AppImage leer (das mitgelieferte WebKit zeichnet
+  Canvas über die GPU). Die Wellenform ist deshalb ein SVG. Testen lässt sich
+  die echte Engine mit `/usr/lib/webkit2gtk-4.1/MiniBrowser` und dem
+  Browsermodus (`?screen=player`), Chromium zeigt solche Fehler nicht.
 - Die Spuren lädt der Player über das Asset-Protokoll von Tauri
   (`convertFileSrc`); freigegeben ist nur `$APPDATA/data/jobs/**`.
 - Bildschirmfotos nie vom ganzen Desktop aufnehmen. Dafür gibt es den
@@ -184,3 +191,4 @@ Siehe [`ROADMAP.md`](ROADMAP.md). Wichtigste Punkte:
 | Doku | README, dieser Stand, Roadmap, Lizenz |
 | Player unter WebKitGTK | eigener WAV-Leser, Asset-Protokoll, GStreamer im AppImage, Zeitgrenze |
 | Node.js 24 | Workflows mit Actions für Node 24, `.nvmrc`, `engines` |
+| Player ohne Einfrieren | Worker für WAV und Wellenform, Wellenform als SVG |

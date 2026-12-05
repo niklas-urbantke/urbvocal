@@ -66,11 +66,8 @@ export function createPlayerView() {
   });
 
   const trackRow = (name) => {
-    const canvas = h("canvas", { class: `waveform waveform--${name}` });
-    canvas.addEventListener("click", (event) => {
-      const rect = canvas.getBoundingClientRect();
-      mixer.seek(((event.clientX - rect.left) / rect.width) * mixer.duration);
-    });
+    const waveform = new Waveform(mixer.peaks(name), `waveform--${name}`);
+    waveform.element.addEventListener("click", (event) => mixer.seek(waveform.fractionAt(event.clientX) * mixer.duration));
     const volume = h("input", {
       class: "range track__volume",
       type: "range",
@@ -99,7 +96,7 @@ export function createPlayerView() {
       },
     });
 
-    waveforms.set(name, new Waveform(canvas, mixer.buffer(name)));
+    waveforms.set(name, waveform);
     return mount(
       row,
       h(
@@ -109,7 +106,7 @@ export function createPlayerView() {
         h("div", { class: "track__buttons" }, muteButton, soloButton),
         h("div", { class: "track__volume-row" }, icon("volume", "icon--xs"), volume, volumeValue),
       ),
-      h("div", { class: "track__wave" }, canvas),
+      h("div", { class: "track__wave" }, waveform.element),
     );
   };
 
@@ -238,7 +235,6 @@ export function createPlayerView() {
     update: () => {},
     destroy: () => {
       document.removeEventListener("keydown", onKey);
-      for (const waveform of waveforms.values()) waveform.dispose();
       mixer.dispose();
     },
   };

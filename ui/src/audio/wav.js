@@ -80,11 +80,3 @@ function sampleReader(code, bits, view) {
   if (bits === 32) return (at) => view.getInt32(at, true) / 2147483648;
   throw new Error(`${bits} Bit werden nicht unterstützt`);
 }
-
-/** Erzeugt einen AudioBuffer für den angegebenen AudioContext */
-export function wavToAudioBuffer(context, arrayBuffer) {
-  const { channels, frames, sampleRate, data } = decodeWavChannels(arrayBuffer);
-  const buffer = context.createBuffer(channels, Math.max(1, frames), sampleRate);
-  data.forEach((samples, channel) => buffer.copyToChannel(samples, channel));
-  return buffer;
-}
