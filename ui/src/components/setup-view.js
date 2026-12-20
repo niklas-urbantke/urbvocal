@@ -8,7 +8,7 @@ import { refreshRuntime, startEngine } from "../app/controller.js";
 import { getLanguage, t } from "../i18n/index.js";
 import { getState, setState } from "../state/store.js";
 import { h, mount } from "../util/dom.js";
-import { formatNumber } from "../util/format.js";
+import { displayPath, formatNumber } from "../util/format.js";
 import { icon } from "../util/icon.js";
 
 const STEP_KEYS_FULL = ["python", "venv", "torch", "engine", "verify"];
@@ -173,7 +173,7 @@ export function createSetupView() {
             h("dt", {}, t("setup.detected")),
             h("dd", {}, hardware.gpu_name || t("setup.noGpu"), ` (${hardware.os}, ${hardware.arch})`),
             h("dt", {}, t("setup.location")),
-            h("dd", { class: "setup__path" }, state.runtime_dir),
+            h("dd", { class: "setup__path", title: state.runtime_dir }, displayPath(state.runtime_dir, state.home_dir)),
           ),
           !running && local.phase !== "done" && (!outdated || getState().forceSetup) ? variantList() : null,
           local.phase !== "idle" ? stepper() : null,

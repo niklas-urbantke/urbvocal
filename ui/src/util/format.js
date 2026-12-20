@@ -23,6 +23,14 @@ export function formatPercent(fraction) {
   return `${Math.round(Math.max(0, Math.min(1, fraction)) * 100)} %`;
 }
 
+/** Kürzt Pfade im Home-Ordner auf ~, das ist kürzer und zeigt keinen Benutzernamen */
+export function displayPath(path, home) {
+  const text = String(path ?? "");
+  if (!home || !text.startsWith(home)) return text;
+  const rest = text.slice(home.length);
+  return rest === "" || rest.startsWith("/") || rest.startsWith("\\") ? `~${rest}` : text;
+}
+
 /** Dateiname ohne Ordner, für Windows- und Unix-Pfade */
 export function baseName(path) {
   return String(path).split(/[\\/]/).pop() || String(path);

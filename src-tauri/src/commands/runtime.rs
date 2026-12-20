@@ -1,6 +1,6 @@
 //! Befehle rund um die Einrichtung der KI-Laufzeit.
 
-use tauri::{AppHandle, State};
+use tauri::{AppHandle, Manager, State};
 
 use crate::error::{AppError, AppResult};
 use crate::runtime::hardware::{self, Variant};
@@ -8,7 +8,7 @@ use crate::runtime::{current_state, installer, RuntimeStatus};
 use crate::state::AppState;
 
 #[tauri::command]
-pub fn runtime_status(state: State<'_, AppState>) -> RuntimeStatus {
+pub fn runtime_status(app: AppHandle, state: State<'_, AppState>) -> RuntimeStatus {
     let (runtime_state, manifest) = current_state(&state.paths);
     RuntimeStatus {
         state: runtime_state,
@@ -16,6 +16,7 @@ pub fn runtime_status(state: State<'_, AppState>) -> RuntimeStatus {
         torch_version: manifest.and_then(|m| m.torch_version),
         hardware: hardware::detect(),
         runtime_dir: state.paths.runtime_dir().to_string_lossy().into_owned(),
+        home_dir: app.path().home_dir().ok().map(|dir| dir.to_string_lossy().into_owned()),
         installing: state.installer.is_running(),
     }
 }

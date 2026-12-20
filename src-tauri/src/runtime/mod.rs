@@ -29,6 +29,8 @@ pub struct RuntimeStatus {
     pub torch_version: Option<String>,
     pub hardware: HardwareInfo,
     pub runtime_dir: String,
+    /// Home-Ordner des Nutzers; die Oberfläche zeigt Pfade darunter mit ~ an
+    pub home_dir: Option<String>,
     pub installing: bool,
 }
 

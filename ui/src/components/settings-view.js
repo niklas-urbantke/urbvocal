@@ -7,6 +7,7 @@ import { languages, setLanguage, t, getLanguage } from "../i18n/index.js";
 import { updateSettings } from "../state/settings.js";
 import { getState, setState } from "../state/store.js";
 import { h, mount } from "../util/dom.js";
+import { displayPath } from "../util/format.js";
 import { icon } from "../util/icon.js";
 import { getTheme, setTheme } from "../util/theme.js";
 import { confirmDialog } from "./dialog.js";
@@ -71,7 +72,7 @@ export function createSettingsView() {
         runtime.variant ? [t("setup.variant"), t(`variants.${runtime.variant}`)] : null,
         runtime.torch_version ? [t("settings.torch"), runtime.torch_version] : null,
         device ? [t("settings.device"), `${device.name} (${device.backend})`] : null,
-        [t("setup.location"), runtime.runtime_dir],
+        [t("setup.location"), displayPath(runtime.runtime_dir, runtime.home_dir)],
       ]),
       h(
         "div",
@@ -130,8 +131,8 @@ export function createSettingsView() {
             t("settings.folders"),
             "folder",
             facts([
-              [t("settings.dataFolder"), paths.data],
-              [t("settings.logFolder"), paths.logs],
+              [t("settings.dataFolder"), displayPath(paths.data, getState().runtime?.home_dir)],
+              [t("settings.logFolder"), displayPath(paths.logs, getState().runtime?.home_dir)],
             ]),
             h(
               "div",

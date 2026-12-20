@@ -7,6 +7,7 @@ import { stemLabel, t } from "../i18n/index.js";
 import { getSettings, updateSettings } from "../state/settings.js";
 import { getState } from "../state/store.js";
 import { h, mount } from "../util/dom.js";
+import { displayPath } from "../util/format.js";
 import { icon } from "../util/icon.js";
 import { createDropZone } from "./drop-zone.js";
 import { exportOptions } from "./export-options.js";
@@ -112,7 +113,7 @@ export function createSeparateView() {
               h(
                 "div",
                 { class: "folder-picker" },
-                h("span", { class: ["folder-picker__path", !settings.outputDir && "is-empty"] }, settings.outputDir || t("separate.noOutputDir")),
+                h("span", { class: ["folder-picker__path", !settings.outputDir && "is-empty"] }, settings.outputDir ? displayPath(settings.outputDir, getState().runtime?.home_dir) : t("separate.noOutputDir")),
                 h("button", { class: "btn btn--secondary btn--sm", type: "button", onClick: chooseOutputDir }, icon("folder-open", "icon--sm"), t("separate.chooseOutputDir")),
               ),
             ),

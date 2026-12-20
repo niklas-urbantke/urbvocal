@@ -136,6 +136,7 @@ def runtime_status() -> dict:
             "arch": platform.machine(),
         },
         "runtime_dir": str(RUNTIME),
+        "home_dir": str(Path.home()),
         "installing": False,
     }
 
