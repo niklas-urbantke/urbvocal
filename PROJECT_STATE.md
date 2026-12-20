@@ -4,9 +4,10 @@ Diese Datei ist die Wahrheit über den Stand des Projekts. Wer neu dazukommt,
 braucht außer diesem Repo nichts. Regeln für die Arbeit stehen in
 [`CLAUDE.md`](CLAUDE.md), offene Vorhaben in [`ROADMAP.md`](ROADMAP.md).
 
-Stand: 05.12.2026, Version 0.1.0. Gepusht auf `origin`
-(https://github.com/niklas-urbantke/urbvocal, privat) und `localgit`
-(http://localhost:3000/niklas.urbantke/urbvocal). Noch kein Release.
+Stand: 20.12.2026, Version 0.1.0-beta.1. Öffentlich auf `origin`
+(https://github.com/niklas-urbantke/urbvocal), gespiegelt auf `localgit`
+(http://localhost:3000/niklas.urbantke/urbvocal). Vorab-Release `v0.1.0-beta.1`
+mit AppImage, deb, Windows-Setup und macOS-dmg (Apple Silicon).
 
 ## Was das Projekt ist
 

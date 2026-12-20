@@ -12,17 +12,18 @@ Stand: 20.12.2026
   Release-Workflow mit Aufräumen, README mit Bildschirmfotos.
 - **Erster Push** (03.12.2026): GitHub privat (`origin`) und Forgejo
   (`localgit`).
+- **Öffentlich** (20.12.2026): Repo auf GitHub öffentlich, Vorab-Release
+  `v0.1.0-beta.1` für Linux, Windows und macOS gebaut.
 - **Veröffentlichung vorbereitet** (20.12.2026): Lizenzhinweise für Komponenten
   Dritter, neutrale Bildschirmfotos, Pfade mit ~, Commit-Adresse
   info@urbantke-media.de, Starter fürs Anwendungsmenü, Speichern unter.
 - **Player flüssig im AppImage** (05.12.2026): WAV im Web Worker, Wellenform als
   SVG, schlanke GStreamer-Auswahl mit eigenem Cache, Node.js 24.
 
-## 1. Erstes Release und Veröffentlichung
+## 1. Reguläres Release 0.1.0
 
-- Vorab-Release `v0.1.0-beta.1` bauen und prüfen, ob Windows- und macOS-Build
-  durchlaufen; danach das GitHub-Repo öffentlich schalten.
-- Pakete für Windows und macOS auf echten Rechnern ausprobieren.
+- Pakete für Windows und macOS auf echten Rechnern ausprobieren (Einrichtung
+  mit CUDA, DirectML und Metal, Player unter WebView2 und WKWebView).
 - Danach `v0.1.0` als reguläres Release.
 
 ## 2. Kleinere offene Punkte
