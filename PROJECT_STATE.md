@@ -121,6 +121,22 @@ Paketindizes: CUDA 13 (`cu130`, ab Compute Capability 7.5), CUDA 12.6
 - **Stem-Pegel:** `normalization_threshold=1.0`, sonst normalisiert
   audio-separator jede Spur einzeln und der Mix stimmt nicht mehr.
 
+## Lizenzen
+
+- Eigener Code: MIT. `THIRD_PARTY_NOTICES.md` erzeugt
+  `tools/third_party_notices.py` aus `cargo metadata`, den gebündelten
+  npm-Paketen und den fest abgelegten Texten in `tools/licenses/` (uv, Feather,
+  Lucide, Standardtexte). Die CI prüft mit `--check`, ob die Datei aktuell ist;
+  nach jedem Update von Abhängigkeiten neu erzeugen.
+- Das Icon-Set von urbdesign beruht teils auf Feather Icons (MIT) und Lucide
+  (ISC). Das Repo urbdesign-basic selbst hat noch keine Lizenz und keinen
+  Hinweis darauf.
+- Zur Laufzeit geladen und nicht verteilt: Python-Pakete (darunter `diffq` unter
+  CC BY-NC 4.0) und die KI-Modelle (viele ohne ausdrückliche Lizenz).
+- Im AppImage: LGPL-Bibliotheken (WebKitGTK, GTK, GStreamer), dynamisch
+  eingebunden. Bibliotheken mit GPL-Kennzeichnung sind doppelt lizenziert oder
+  LGPL-Bibliotheken aus GPL-Paketen; geprüft am 20.12.2026.
+
 ## Stolpersteine
 
 - `/tmp` ist auf dem Entwicklungsrechner ein tmpfs mit Quote; große
@@ -211,3 +227,4 @@ Siehe [`ROADMAP.md`](ROADMAP.md). Wichtigste Punkte:
 | Einzelne Spur speichern | Speichern-Knopf je Spur im Player, neue Bildschirmfotos |
 | Speichern unter | Speichern-Dialog mit freiem Namen, Endung bestimmt das Format |
 | Anwendungsmenü | `packaging/linux/install.sh`, Starter `urbvocal.desktop` |
+| Veröffentlichung vorbereitet | Lizenzhinweise, Pfade mit ~, neutrale Bildschirmfotos, Commit-Adresse info@urbantke-media.de |

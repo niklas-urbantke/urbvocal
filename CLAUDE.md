@@ -47,7 +47,9 @@ packaging/linux/install.sh                         # gebautes AppImage ins Anwen
 Oberfläche ohne Desktopfenster testen (setzt eingerichtete Laufzeit voraus):
 `python3 tools/dev_bridge.py` und `npm --prefix ui run dev:browser`, dann
 `http://localhost:5188` öffnen. Bildschirmfotos für die README entstehen mit
-`node tools/screenshots.mjs`. Nie den ganzen Desktop fotografieren.
+`node tools/screenshots.mjs`, dabei die Brücke mit `--data-dir` auf einen
+Demo-Ordner mit neutral benannten Titeln richten. Nie den ganzen Desktop
+fotografieren.
 
 ## Abschlussfrage
 

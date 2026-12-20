@@ -9,7 +9,7 @@ Gedacht zum schnellen Testen und für Bildschirmfotos, ohne das Desktopfenster
 fernsteuern zu müssen. Setzt eine eingerichtete KI-Laufzeit voraus (einmal die
 App starten und einrichten lassen).
 
-Aufruf: python3 tools/dev_bridge.py [--port 5199]
+Aufruf: python3 tools/dev_bridge.py [--port 5199] [--data-dir ORDNER]
 """
 
 from __future__ import annotations
@@ -239,7 +239,18 @@ def make_handler(hub: EventHub, engine: EngineProcess):
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--port", type=int, default=5199)
+    parser.add_argument(
+        "--data-dir",
+        type=Path,
+        help="eigener Datenordner (Aufträge, Modelle, Logs), etwa für Demo-Bildschirmfotos; "
+        "die KI-Laufzeit bleibt die eingerichtete",
+    )
     args = parser.parse_args()
+
+    if args.data_dir:
+        global DATA
+        DATA = args.data_dir.expanduser().resolve()
+        DATA.mkdir(parents=True, exist_ok=True)
 
     if not PYTHON.exists():
         print(f"Keine KI-Laufzeit unter {RUNTIME}. Bitte zuerst die App einrichten lassen.", file=sys.stderr)
