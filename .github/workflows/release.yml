@@ -85,7 +85,8 @@ jobs:
         shell: bash
         run: |
           mkdir -p dist
-          find src-tauri/target/release/bundle \( -name '*.AppImage' -o -name '*.deb' -o -name '*-setup.exe' -o -name '*.dmg' \) -exec cp {} dist/ \;
+          # Nur die fertigen Pakete; bundle/appimage/tools enthält die linuxdeploy-Werkzeuge
+          find src-tauri/target/release/bundle -path '*/tools' -prune -o \( -name 'urbvocal*.AppImage' -o -name '*.deb' -o -name '*-setup.exe' -o -name '*.dmg' \) -print -exec cp {} dist/ \;
           ls -la dist
 
       - uses: actions/upload-artifact@v7
