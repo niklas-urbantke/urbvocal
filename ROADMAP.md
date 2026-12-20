@@ -3,7 +3,7 @@
 Sortiert vom einfachsten zum aufwendigsten Vorhaben. Was erledigt ist, wandert
 nach [`PROJECT_STATE.md`](PROJECT_STATE.md).
 
-Stand: 05.12.2026
+Stand: 20.12.2026
 
 ## Erledigt
 
@@ -12,12 +12,18 @@ Stand: 05.12.2026
   Release-Workflow mit Aufräumen, README mit Bildschirmfotos.
 - **Erster Push** (03.12.2026): GitHub privat (`origin`) und Forgejo
   (`localgit`).
+- **Veröffentlichung vorbereitet** (20.12.2026): Lizenzhinweise für Komponenten
+  Dritter, neutrale Bildschirmfotos, Pfade mit ~, Commit-Adresse
+  info@urbantke-media.de, Starter fürs Anwendungsmenü, Speichern unter.
 - **Player flüssig im AppImage** (05.12.2026): WAV im Web Worker, Wellenform als
   SVG, schlanke GStreamer-Auswahl mit eigenem Cache, Node.js 24.
 
-## 1. Erstes Release
+## 1. Erstes Release und Veröffentlichung
 
-- Tag `v0.1.0` setzen und prüfen, ob Windows- und macOS-Build durchlaufen.
+- Vorab-Release `v0.1.0-beta.1` bauen und prüfen, ob Windows- und macOS-Build
+  durchlaufen; danach das GitHub-Repo öffentlich schalten.
+- Pakete für Windows und macOS auf echten Rechnern ausprobieren.
+- Danach `v0.1.0` als reguläres Release.
 
 ## 2. Kleinere offene Punkte
 
