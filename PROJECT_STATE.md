@@ -178,6 +178,10 @@ Paketindizes: CUDA 13 (`cu130`, ab Compute Capability 7.5), CUDA 12.6
   `~/.local/opt/urbvocal/urbvocal.AppImage`, nie aus dem Build-Ordner.
 - Die Spuren lädt der Player über das Asset-Protokoll von Tauri
   (`convertFileSrc`); freigegeben ist nur `$APPDATA/data/jobs/**`.
+- GitHub zieht Runner-Images nach einiger Zeit ein (`macos-14` war im
+  Dezember 2026 weg, der Job brach sofort mit „configuration not supported“
+  ab). macOS baut deshalb auf `macos-latest`; Linux bleibt bewusst auf
+  `ubuntu-22.04`, damit das AppImage auch auf älteren Systemen läuft.
 - Bildschirmfotos nie vom ganzen Desktop aufnehmen. Dafür gibt es den
   Browsermodus mit `tools/screenshots.mjs`.
 

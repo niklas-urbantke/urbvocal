@@ -37,7 +37,7 @@ jobs:
             os: windows-latest
             bundles: nsis
           - name: macOS
-            os: macos-14
+            os: macos-latest
             bundles: dmg
     runs-on: ${{ matrix.os }}
     steps:
