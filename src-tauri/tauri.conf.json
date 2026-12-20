@@ -58,7 +58,9 @@
     ],
     "resources": {
       "../engine/urbvocal_engine/*.py": "engine/urbvocal_engine/",
-      "../engine/pyproject.toml": "engine/pyproject.toml"
+      "../engine/pyproject.toml": "engine/pyproject.toml",
+      "../LICENSE": "LICENSE",
+      "../THIRD_PARTY_NOTICES.md": "THIRD_PARTY_NOTICES.md"
     },
     "windows": {
       "nsis": {

@@ -1,7 +1,7 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Rechte des Hauptfensters: eigene Aufrufe, Datei- und Ordnerauswahl, Speichern-Dialog sowie das Öffnen von Ordnern im Dateimanager.",
+  "description": "Rechte des Hauptfensters: eigene Aufrufe, Datei- und Ordnerauswahl, Speichern-Dialog, Ordner im Dateimanager zeigen. Öffnen von Pfaden nur im Datenordner der App und in den mitgelieferten Ressourcen (Lizenzen).",
   "windows": [
     "main"
   ],
@@ -10,7 +10,20 @@
     "dialog:allow-open",
     "dialog:allow-save",
     "opener:allow-reveal-item-in-dir",
-    "opener:allow-open-path",
-    "opener:allow-open-url"
+    "opener:allow-open-url",
+    {
+      "identifier": "opener:allow-open-path",
+      "allow": [
+        {
+          "path": "$APPDATA"
+        },
+        {
+          "path": "$APPDATA/**"
+        },
+        {
+          "path": "$RESOURCE/**"
+        }
+      ]
+    }
   ]
 }

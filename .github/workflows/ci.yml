@@ -36,6 +36,8 @@ jobs:
           node-version: 24
       - uses: dtolnay/rust-toolchain@stable
       - run: npm ci --prefix ui && npm --prefix ui run build
+      - name: Lizenzhinweise aktuell?
+        run: python3 tools/third_party_notices.py --check
       - run: tools/fetch-uv.sh
       - run: cargo test
         working-directory: src-tauri

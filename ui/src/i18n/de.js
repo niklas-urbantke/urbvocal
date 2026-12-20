@@ -183,6 +183,11 @@ export default {
     remove: "Laufzeit entfernen",
     removeConfirm: "Die KI-Laufzeit wirklich entfernen? Sie muss danach neu geladen werden. Modelle und Ergebnisse bleiben erhalten.",
     removed: "Die KI-Laufzeit wurde entfernt.",
+    licenses: "Lizenzen",
+    licensesHint:
+      "urbvocal steht unter der MIT-Lizenz. Die Hinweise zu den enthaltenen Komponenten Dritter liegen dem Programm bei. Die KI-Modelle werden aus ihren öffentlichen Quellen geladen und unterliegen den Bedingungen ihrer Urheber.",
+    openLicense: "Lizenz von urbvocal",
+    openNotices: "Komponenten Dritter",
     folders: "Ordner",
     dataFolder: "Daten",
     logFolder: "Protokolle",

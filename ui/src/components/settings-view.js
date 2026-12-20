@@ -33,6 +33,22 @@ function facts(rows) {
   );
 }
 
+function licensesSection(paths) {
+  const button = (path, iconName, label) =>
+    path ? h("button", { class: "btn btn--ghost", type: "button", onClick: () => openFolder(path) }, icon(iconName, "icon--sm"), label) : null;
+  return section(
+    t("settings.licenses"),
+    "file-text",
+    h("p", { class: "help" }, t("settings.licensesHint")),
+    h(
+      "div",
+      { class: "cluster" },
+      button(paths.license, "file-text", t("settings.openLicense")),
+      button(paths.notices, "list", t("settings.openNotices")),
+    ),
+  );
+}
+
 export function createSettingsView() {
   const element = h("div", { class: "settings" });
   const modelBrowser = createModelBrowser();
@@ -143,6 +159,7 @@ export function createSettingsView() {
           )
         : null,
       getState().engine.running ? section(t("settings.models"), "database", modelBrowser) : null,
+      paths ? licensesSection(paths) : null,
     );
   };
 

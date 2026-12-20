@@ -146,6 +146,8 @@ def make_handler(hub: EventHub, engine: EngineProcess):
         "runtime_status": lambda args: runtime_status(),
         "runtime_variant_size": lambda args: {"cuda": 3.5, "cuda_legacy": 3.5, "rocm": 5.0}.get(args.get("variant"), 0.8),
         "app_paths": lambda args: {
+            "license": str(REPO / "LICENSE"),
+            "notices": str(REPO / "THIRD_PARTY_NOTICES.md"),
             "data": str(DATA),
             "jobs": str(DATA / "jobs"),
             "logs": str(DATA / "logs"),

@@ -210,10 +210,27 @@ Ein Tag `v*` startet den Workflow `.github/workflows/release.yml`. Er baut auf
 GitHub die Pakete für Linux, Windows und macOS, legt das Release an und leert
 anschließend Artifacts und Caches der Actions.
 
-## Modelle und Lizenzen
+## Lizenzen
 
-Der Quelltext von urbvocal steht unter der MIT-Lizenz (siehe `LICENSE`). Die
-Modelle werden zur Laufzeit von den Quellen geladen, die audio-separator
-vorsieht, und unterliegen den Bedingungen ihrer jeweiligen Urheber. Demucs
-steht unter MIT, die RoFormer- und MDX-Modelle stammen aus der Gemeinschaft um
-Ultimate Vocal Remover.
+Der Quelltext von urbvocal steht unter der MIT-Lizenz (siehe `LICENSE`).
+
+**Komponenten Dritter in den Paketen.** Rust-Crates, die gebündelten
+JavaScript-Pakete, das mitgelieferte uv, die Icons (teils nach Feather Icons
+und Lucide) und im Linux-AppImage die Bibliotheken von WebKitGTK, GTK und
+GStreamer. Alle Hinweise und Lizenztexte stehen in
+[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md), die auch jedem Paket
+beiliegt und sich in den Einstellungen öffnen lässt. Erzeugt wird sie mit
+`python3 tools/third_party_notices.py`; die CI prüft, dass sie aktuell ist.
+
+**Beim ersten Start geladen, nicht mitgeliefert.** Python, PyTorch,
+audio-separator und die übrigen Python-Pakete installiert die App auf dem
+Rechner des Nutzers aus den offiziellen Paketquellen. Darunter ist `diffq`
+(für quantisierte Demucs-Modelle), das unter CC BY-NC 4.0 steht und damit nur
+für nicht-kommerzielle Zwecke genutzt werden darf.
+
+**KI-Modelle.** urbvocal verteilt keine Modelle. Sie werden beim ersten
+Gebrauch aus ihren öffentlichen Quellen geladen, so wie es auch Ultimate Vocal
+Remover und audio-separator tun. Demucs steht unter MIT; viele der RoFormer- und
+MDX-Modelle aus der Gemeinschaft um Ultimate Vocal Remover nennen keine
+ausdrückliche Lizenz. Wer urbvocal kommerziell einsetzen möchte, sollte die
+Bedingungen der genutzten Modelle vorher selbst klären.

@@ -182,6 +182,11 @@ export default {
     remove: "Remove runtime",
     removeConfirm: "Really remove the AI runtime? It has to be downloaded again afterwards. Models and results are kept.",
     removed: "The AI runtime was removed.",
+    licenses: "Licenses",
+    licensesHint:
+      "urbvocal is licensed under the MIT license. Notices for the bundled third-party components ship with the program. The AI models are downloaded from their public sources and are subject to their authors' terms.",
+    openLicense: "urbvocal license",
+    openNotices: "Third-party components",
     folders: "Folders",
     dataFolder: "Data",
     logFolder: "Logs",
